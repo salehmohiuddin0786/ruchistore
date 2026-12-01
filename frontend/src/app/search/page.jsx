@@ -59,6 +59,16 @@ function SearchContent() {
     }
   }, [initialQuery]);
 
+  // Debounced live search when typing on the search page
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed || trimmed === initialQuery.trim()) return;
+    const timer = setTimeout(() => {
+      performSearch(trimmed);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [query, initialQuery]);
+
   const performSearch = async (searchTerm) => {
     const term = searchTerm.trim();
     if (!term) return;
@@ -87,14 +97,12 @@ function SearchContent() {
     e.preventDefault();
     if (query.trim()) {
       router.push(`/search?q=${encodeURIComponent(query.trim())}`);
-      performSearch(query);
     }
   };
 
   const handleSelectKeyword = (keyword) => {
     setQuery(keyword);
     router.push(`/search?q=${encodeURIComponent(keyword)}`);
-    performSearch(keyword);
   };
 
   const handleClearRecents = () => {

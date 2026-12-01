@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const zlib = require("zlib");
 const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 
@@ -44,8 +45,50 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
 
-// Static uploads serving
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Lightweight built-in Brotli/Gzip compression for JSON & text responses (> 1KB)
+app.use((req, res, next) => {
+  const acceptEncoding = req.headers["accept-encoding"] || "";
+  if (!/\b(br|gzip)\b/i.test(acceptEncoding)) return next();
+
+  const origJson = res.json.bind(res);
+  res.json = (body) => {
+    try {
+      const payload = JSON.stringify(body);
+      if (Buffer.byteLength(payload) < 1024) {
+        return origJson(body);
+      }
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.setHeader("Vary", "Accept-Encoding");
+      if (/\bbr\b/i.test(acceptEncoding)) {
+        res.setHeader("Content-Encoding", "br");
+        return res.send(zlib.brotliCompressSync(payload));
+      }
+      res.setHeader("Content-Encoding", "gzip");
+      return res.send(zlib.gzipSync(payload));
+    } catch {
+      return origJson(body);
+    }
+  };
+  next();
+});
+
+// Static uploads serving with browser caching
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"), {
+    maxAge: "7d",
+    etag: true,
+    immutable: true,
+  })
+);
+
+// Public catalog short-lived cache headers for GET requests
+app.use(["/api/categories", "/api/products", "/api/shops"], (req, res, next) => {
+  if (req.method === "GET") {
+    res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+  }
+  next();
+});
 
 // Global API rate limiting
 app.use("/api", apiLimiter);

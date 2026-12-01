@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Plus, Minus, Heart, ShoppingBag, Clock } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -11,7 +10,7 @@ import apiClient from "../api/apiClient";
 import { useToast } from "../context/ToastContext";
 import { isShopOpen } from "../lib/shopUtils";
 
-export default function ProductCard({ product }) {
+function ProductCard({ product }) {
   const { cartItems, addToCart, updateQuantity } = useCart();
   const { isAuthenticated } = useAuth();
   const { showToast } = useToast();
@@ -83,10 +82,8 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2 }}
-      className="group relative bg-white rounded-3xl p-3.5 border border-slate-100 hover:border-slate-200 shadow-2xs hover:shadow-xl transition-all flex flex-col justify-between"
+    <div
+      className="group relative bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 border border-slate-100 hover:border-slate-200 shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
     >
       <div>
         {/* Image & Badges Container */}
@@ -120,8 +117,10 @@ export default function ProductCard({ product }) {
 
           {/* Wishlist Button */}
           <button
+            type="button"
+            aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             onClick={handleToggleWishlist}
-            className={`absolute top-2.5 right-2.5 p-1.5 rounded-full backdrop-blur-md transition-colors ${
+            className={`absolute top-2 right-2 p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full backdrop-blur-md transition-colors ${
               isWishlisted
                 ? "bg-rose-50 text-rose-600"
                 : "bg-white/80 text-slate-400 hover:text-rose-500 hover:bg-white"
@@ -143,11 +142,11 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Price & Add to Cart Action */}
-      <div className="mt-3 pt-2 border-t border-slate-50 flex items-center justify-between">
-        <div>
-          <span className="text-base font-black text-slate-900">₹{effectivePrice}</span>
+      <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-50 flex items-center justify-between gap-1.5">
+        <div className="min-w-0">
+          <span className="text-sm sm:text-base font-black text-slate-900">₹{effectivePrice}</span>
           {discountPrice && (
-            <span className="text-xs text-slate-400 line-through ml-1.5 font-medium">
+            <span className="text-[11px] sm:text-xs text-slate-400 line-through ml-1 font-medium">
               ₹{price}
             </span>
           )}
@@ -159,10 +158,12 @@ export default function ProductCard({ product }) {
             Store Closed
           </span>
         ) : quantityInCart > 0 ? (
-          <div className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 p-0.5 rounded-xl">
+          <div className="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 border border-emerald-200 p-0.5 rounded-xl shrink-0">
             <button
+              type="button"
+              aria-label={`Decrease quantity of ${product.name}`}
               onClick={handleDecrement}
-              className="w-7 h-7 rounded-lg bg-white text-emerald-700 font-bold flex items-center justify-center hover:bg-emerald-100 shadow-2xs text-xs"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white text-emerald-700 font-bold flex items-center justify-center hover:bg-emerald-100 shadow-2xs text-xs active:scale-95 transition-transform"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
@@ -170,23 +171,28 @@ export default function ProductCard({ product }) {
               {quantityInCart}
             </span>
             <button
+              type="button"
+              aria-label={`Increase quantity of ${product.name}`}
               onClick={handleIncrement}
-              className="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center hover:bg-emerald-700 shadow-2xs text-xs"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center hover:bg-emerald-700 shadow-2xs text-xs active:scale-95 transition-transform"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
         ) : (
-          <motion.button
-            whileTap={{ scale: 0.92 }}
+          <button
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
             onClick={handleAdd}
-            className="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-transparent text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center gap-1"
+            className="px-2.5 sm:px-3.5 py-1.5 min-h-[34px] rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-transparent text-xs font-bold transition-all active:scale-95 shadow-2xs cursor-pointer flex items-center gap-1 shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             ADD
-          </motion.button>
+          </button>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
+
+export default memo(ProductCard);

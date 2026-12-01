@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Sparkles,
   Flame,
@@ -103,11 +102,8 @@ export default function HomePage() {
 
       {/* Zepto Speed Guarantee Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 rounded-3xl p-4 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4"
+        <div
+          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4 text-center md:text-left">
             <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-inner">
@@ -133,7 +129,7 @@ export default function HomePage() {
               Explore Nearby Stores
             </Link>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Shop by Category */}
@@ -182,10 +178,9 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {coupons.slice(0, 3).map((coupon) => (
-              <motion.div
+              <div
                 key={coupon.id}
-                whileHover={{ y: -3 }}
-                className="p-4 rounded-3xl bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/50 border border-indigo-100/80 shadow-xs flex items-center justify-between gap-4"
+                className="p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/50 border border-indigo-100/80 shadow-xs hover:-translate-y-0.5 transition-transform flex items-center justify-between gap-3 sm:gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -208,21 +203,21 @@ export default function HomePage() {
                 >
                   Apply
                 </button>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
       )}
 
       {/* Deals of the Day */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
-              <Flame className="w-6 h-6 animate-bounce" />
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+              <Flame className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 Deals of the Day
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -232,30 +227,30 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?discount=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
           >
             View Deals <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
           {dealProducts.length > 0
             ? dealProducts.map((p) => <ProductCard key={p.id} product={p} />)
             : Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-64 rounded-3xl bg-slate-200/60 animate-pulse" />
+                <div key={i} className="h-64 rounded-2xl sm:rounded-3xl bg-slate-200/60 animate-pulse" />
               ))}
         </div>
       </section>
 
       {/* Popular Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 Popular Products
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -265,30 +260,30 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?popular=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
           >
             Explore <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
           {popularProducts.length > 0
             ? popularProducts.map((p) => <ProductCard key={p.id} product={p} />)
             : Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-64 rounded-3xl bg-slate-200/60 animate-pulse" />
+                <div key={i} className="h-64 rounded-2xl sm:rounded-3xl bg-slate-200/60 animate-pulse" />
               ))}
         </div>
       </section>
 
       {/* Nearby Partner Shops */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center shrink-0">
               <Store className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 Nearby Partner Shops
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -298,30 +293,30 @@ export default function HomePage() {
           </div>
           <Link
             href="/shops"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
           >
             All Stores <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {nearbyShops.length > 0
             ? nearbyShops.map((shop) => <ShopCard key={shop.id} shop={shop} />)
             : Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-64 rounded-3xl bg-slate-200/60 animate-pulse" />
+                <div key={i} className="h-64 rounded-2xl sm:rounded-3xl bg-slate-200/60 animate-pulse" />
               ))}
         </div>
       </section>
 
       {/* Best Sellers */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 Best Sellers
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -331,30 +326,30 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?bestseller=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
           >
             View More <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
           {bestSellers.length > 0
             ? bestSellers.map((p) => <ProductCard key={p.id} product={p} />)
             : Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-64 rounded-3xl bg-slate-200/60 animate-pulse" />
+                <div key={i} className="h-64 rounded-2xl sm:rounded-3xl bg-slate-200/60 animate-pulse" />
               ))}
         </div>
       </section>
 
       {/* Recommended For You */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 Recommended For You
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -364,17 +359,17 @@ export default function HomePage() {
           </div>
           <Link
             href="/search"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
           >
             See All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
           {recommendedProducts.length > 0
             ? recommendedProducts.map((p) => <ProductCard key={p.id} product={p} />)
             : Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-64 rounded-3xl bg-slate-200/60 animate-pulse" />
+                <div key={i} className="h-64 rounded-2xl sm:rounded-3xl bg-slate-200/60 animate-pulse" />
               ))}
         </div>
       </section>

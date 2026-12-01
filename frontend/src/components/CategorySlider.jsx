@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, memo } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Apple,
   Carrot,
@@ -110,11 +109,8 @@ export default function CategorySlider({ categories = [] }) {
             "from-indigo-500/10 to-purple-500/10 text-indigo-600 border-indigo-200/60";
 
           return (
-            <motion.div
+            <div
               key={cat.id || idx}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.04, duration: 0.3 }}
               className="shrink-0"
             >
               <Link
@@ -128,10 +124,14 @@ export default function CategorySlider({ categories = [] }) {
                     <img
                       src={cat.image}
                       alt={cat.name}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain drop-shadow-sm group-hover/card:scale-110 transition-transform duration-300"
                       onError={(e) => {
                         e.target.style.display = "none";
-                        e.target.nextSibling.style.display = "block";
+                        if (e.target.nextSibling) e.target.nextSibling.style.display = "block";
                       }}
                     />
                   ) : null}
@@ -141,11 +141,11 @@ export default function CategorySlider({ categories = [] }) {
                     }`}
                   />
                 </div>
-                <span className="text-xs sm:text-xs font-semibold text-slate-800 line-clamp-2 leading-tight group-hover/card:text-indigo-600 transition-colors">
+                <span className="text-xs font-semibold text-slate-800 line-clamp-2 leading-tight group-hover/card:text-indigo-600 transition-colors">
                   {cat.name}
                 </span>
               </Link>
-            </motion.div>
+            </div>
           );
         })}
       </div>

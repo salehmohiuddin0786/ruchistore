@@ -1,23 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Star, Zap, MapPin, Store, ArrowRight } from "lucide-react";
 import { isShopOpen } from "../lib/shopUtils";
 
-export default function ShopCard({ shop }) {
+function ShopCard({ shop }) {
   const isOpen = isShopOpen(shop);
   const coverImage = shop.cover_image || shop.coverImage || shop.bannerImage || shop.logo;
   const eta = shop.estimated_delivery_time || shop.estimatedDeliveryTime || "15-20 min";
   const minOrder = shop.minimum_order ?? shop.minimumOrder ?? 0;
 
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2 }}
-      className="group bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-slate-200 shadow-2xs hover:shadow-xl transition-all flex flex-col justify-between"
+    <div
+      className="group bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-slate-200 shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
     >
       <div>
         {/* Cover Image */}
@@ -91,6 +88,8 @@ export default function ShopCard({ shop }) {
           <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }
+
+export default memo(ShopCard);

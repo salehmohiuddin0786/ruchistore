@@ -1,25 +1,33 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import MobileBottomNav from "./MobileBottomNav";
-import CartDrawer from "./CartDrawer";
-import ReplaceCartModal from "./ReplaceCartModal";
-import AuthModal from "./AuthModal";
 import Footer from "./Footer";
-import LocationSelector from "./LocationSelector";
-import CompleteProfileModal from "./CompleteProfileModal";
 import { initFacebookSdk } from "../lib/facebook";
+
+const CartDrawer = dynamic(() => import("./CartDrawer"), { ssr: false });
+const ReplaceCartModal = dynamic(() => import("./ReplaceCartModal"), { ssr: false });
+const AuthModal = dynamic(() => import("./AuthModal"), { ssr: false });
+const LocationSelector = dynamic(() => import("./LocationSelector"), { ssr: false });
+const CompleteProfileModal = dynamic(() => import("./CompleteProfileModal"), { ssr: false });
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const [authOpen, setAuthOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
 
-  // Pre-initialize Facebook JS SDK in background
+  // Defer Facebook JS SDK initialization until browser is idle to protect LCP/INP
   useEffect(() => {
-    initFacebookSdk();
+    if (typeof window === "undefined") return;
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => initFacebookSdk(), { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(() => initFacebookSdk(), 2500);
+    return () => clearTimeout(timer);
   }, []);
 
   // Check if current route belongs to a portal
@@ -52,14 +60,16 @@ export default function AppShell({ children }) {
       {/* Customer Footer */}
       <Footer />
 
-      {/* Overlays / Modals */}
+      {/* Overlays / Modals (lazy-loaded on demand) */}
       <CartDrawer />
       <ReplaceCartModal />
-      <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
-      <LocationSelector
-        isOpen={locationOpen}
-        onClose={() => setLocationOpen(false)}
-      />
+      {authOpen && <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />}
+      {locationOpen && (
+        <LocationSelector
+          isOpen={locationOpen}
+          onClose={() => setLocationOpen(false)}
+        />
+      )}
       <CompleteProfileModal />
 
       {/* Mobile Bottom Navigation */}

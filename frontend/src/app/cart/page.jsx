@@ -151,6 +151,10 @@ export default function CartPage() {
                       <img
                         src={prod.image || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=200"}
                         alt={prod.name}
+                        width={80}
+                        height={80}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain"
                       />
                     </div>

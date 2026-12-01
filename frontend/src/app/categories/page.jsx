@@ -127,6 +127,10 @@ export default function CategoriesPage() {
                       <img
                         src={cat.image}
                         alt={cat.name}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain"
                         onError={(e) => {
                           e.target.style.display = "none";
