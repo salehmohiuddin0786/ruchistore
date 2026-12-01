@@ -23,6 +23,8 @@ import {
   Phone,
   User,
   Gift,
+  Smartphone,
+  Globe,
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
@@ -295,10 +297,6 @@ export default function CheckoutPage() {
     try {
       setSubmitting(true);
 
-      if (paymentMethod === "ONLINE") {
-        await loadRazorpayScript();
-      }
-
       const activeShopId =
         shop?.id ||
         items[0]?.product?.shop_id ||
@@ -310,7 +308,7 @@ export default function CheckoutPage() {
         items: orderItems,
         shopId: activeShopId,
         addressId: selectedAddressId,
-        paymentMethod: paymentMethod === "ONLINE" ? "RAZORPAY" : paymentMethod,
+        paymentMethod: "COD",
         couponCode:
           appliedCoupon?.code ||
           (typeof appliedCoupon === "string" ? appliedCoupon : null) ||
@@ -593,54 +591,124 @@ export default function CheckoutPage() {
 
           {/* Step 2: Payment Method */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xs">
-                2
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xs">
+                  2
+                </div>
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">Choose Payment Method</h2>
+                  <p className="text-[11px] text-slate-500">Cash on Delivery is currently active</p>
+                </div>
               </div>
-              <h2 className="text-base font-bold text-slate-900">Choose Payment Method</h2>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-[11px] font-bold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                COD Active
+              </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {/* Cash On Delivery */}
+              {/* Cash On Delivery - ACTIVE */}
               <div
                 onClick={() => setPaymentMethod("COD")}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
-                  paymentMethod === "COD"
-                    ? "border-emerald-500 bg-emerald-50/50 shadow-xs ring-2 ring-emerald-500/20"
-                    : "border-slate-200 hover:border-slate-300 bg-white"
-                }`}
+                className="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 shadow-xs ring-2 ring-emerald-500/20 transition-all cursor-pointer flex items-center justify-between relative"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                    <Banknote className="w-5 h-5" />
+                  <div className="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-xs">
+                    <Banknote className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-xs font-black text-slate-900 block">Cash on Delivery</span>
-                    <span className="text-[11px] text-slate-500">Pay cash or UPI at your door</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-black text-slate-900 block">Cash on Delivery</span>
+                      <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[9px] font-black uppercase tracking-wider">
+                        Available
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-600 font-medium">Pay cash or scan QR at door</span>
                   </div>
                 </div>
-                {paymentMethod === "COD" && <CheckCircle2 className="w-5 h-5 text-emerald-600" />}
+                <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
               </div>
 
-              {/* Online Payment (Razorpay / UPI / Cards) */}
+              {/* UPI Payment - COMING SOON */}
               <div
-                onClick={() => setPaymentMethod("ONLINE")}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
-                  paymentMethod === "ONLINE"
-                    ? "border-indigo-500 bg-indigo-50/50 shadow-xs ring-2 ring-indigo-500/20"
-                    : "border-slate-200 hover:border-slate-300 bg-white"
-                }`}
+                onClick={() => showToast("UPI online payments (GPay, PhonePe, Paytm) are coming soon! Please use Cash on Delivery.", "info")}
+                className="p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 transition-all cursor-pointer hover:border-slate-300 flex items-center justify-between relative group"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="flex items-center gap-3 opacity-75">
+                  <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/50 flex items-center justify-center">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-black text-slate-700 block">UPI Payment</span>
+                      <span className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-bold uppercase tracking-wider">
+                        Coming Soon
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500">Google Pay, PhonePe, Paytm</span>
+                  </div>
+                </div>
+                <Clock className="w-4 h-4 text-amber-500 opacity-60" />
+              </div>
+
+              {/* Credit & Debit Card - COMING SOON */}
+              <div
+                onClick={() => showToast("Credit and Debit Card payments are coming soon! Please use Cash on Delivery.", "info")}
+                className="p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 transition-all cursor-pointer hover:border-slate-300 flex items-center justify-between relative group"
+              >
+                <div className="flex items-center gap-3 opacity-75">
+                  <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200/50 flex items-center justify-center">
                     <CreditCard className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-black text-slate-900 block">Online Payment</span>
-                    <span className="text-[11px] text-slate-500">UPI, Cards, Netbanking</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-black text-slate-700 block">Credit &amp; Debit Cards</span>
+                      <span className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-bold uppercase tracking-wider">
+                        Coming Soon
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500">Visa, Mastercard, RuPay</span>
                   </div>
                 </div>
-                {paymentMethod === "ONLINE" && <CheckCircle2 className="w-5 h-5 text-indigo-600" />}
+                <Clock className="w-4 h-4 text-amber-500 opacity-60" />
+              </div>
+
+              {/* Internet Banking - COMING SOON */}
+              <div
+                onClick={() => showToast("Internet Net Banking is coming soon! Please use Cash on Delivery.", "info")}
+                className="p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 transition-all cursor-pointer hover:border-slate-300 flex items-center justify-between relative group"
+              >
+                <div className="flex items-center gap-3 opacity-75">
+                  <div className="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 border border-cyan-200/50 flex items-center justify-center">
+                    <Globe className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-black text-slate-700 block">Internet Banking</span>
+                      <span className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] font-bold uppercase tracking-wider">
+                        Coming Soon
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-slate-500">SBI, HDFC, ICICI &amp; 50+ Banks</span>
+                  </div>
+                </div>
+                <Clock className="w-4 h-4 text-amber-500 opacity-60" />
+              </div>
+            </div>
+
+            {/* Informative Assurance Note */}
+            <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/70 flex items-start gap-3">
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div className="text-xs leading-relaxed">
+                <span className="font-bold text-emerald-900 block">100% Secure Cash on Delivery Active</span>
+                <span className="text-emerald-800 mt-0.5 block">
+                  Pay securely with cash or scan &amp; pay via UPI directly to the delivery rider at your doorstep. Online gateways (UPI, Cards &amp; Net Banking) are under final integration and will launch soon.
+                </span>
               </div>
             </div>
           </div>
