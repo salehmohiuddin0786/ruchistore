@@ -86,11 +86,37 @@ app.use(
   })
 );
 
-// Public catalog short-lived cache headers for GET requests
-app.use(["/api/categories", "/api/products", "/api/shops"], (req, res, next) => {
-  if (req.method === "GET") {
-    res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+// Public catalog short-lived cache headers & in-memory micro-cache (15s TTL)
+const apiResponseCache = new Map();
+const CACHE_TTL_MS = 15000;
+
+app.use(["/api/products", "/api/categories", "/api/shops", "/api/coupons", "/api/shop-owner", "/api/admin"], (req, res, next) => {
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
+    apiResponseCache.clear();
   }
+  next();
+});
+
+app.use(["/api/categories", "/api/products", "/api/shops", "/api/coupons", "/api/search"], (req, res, next) => {
+  if (req.method !== "GET") return next();
+  res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+
+  const key = req.originalUrl;
+  const cached = apiResponseCache.get(key);
+  if (cached && cached.expiresAt > Date.now()) {
+    res.setHeader("X-Cache", "HIT");
+    return res.json(cached.body);
+  }
+
+  const origJson = res.json.bind(res);
+  res.json = (body) => {
+    if (res.statusCode >= 200 && res.statusCode < 300 && body?.success) {
+      if (apiResponseCache.size > 200) apiResponseCache.clear();
+      apiResponseCache.set(key, { body, expiresAt: Date.now() + CACHE_TTL_MS });
+    }
+    res.setHeader("X-Cache", "MISS");
+    return origJson(body);
+  };
   next();
 });
 

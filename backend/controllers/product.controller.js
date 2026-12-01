@@ -68,6 +68,23 @@ const getProducts = asyncHandler(async (req, res) => {
 
   const { count, rows: products } = await Product.findAndCountAll({
     where: whereClause,
+    attributes: [
+      "id",
+      "shop_id",
+      "category_id",
+      "name",
+      "slug",
+      "image",
+      "price",
+      "discount_price",
+      "unit",
+      "unit_value",
+      "rating",
+      "is_featured",
+      "is_bestseller",
+      "total_sold",
+      "is_available",
+    ],
     include: [
       {
         model: Shop,

@@ -223,7 +223,42 @@ export const CartProvider = ({ children }) => {
       return { success: true };
     }
 
-    // Authenticated User Cart
+    // Authenticated User Cart (Optimistic update for instant INP)
+    const prevCart = cart;
+    const newShopId = product.shop_id || product.shopId || product.shop?.id;
+    const currentShopId = prevCart?.shop?.id;
+    const canOptimisticUpdate =
+      replaceCart || !prevCart || !prevCart.items?.length || !currentShopId || Number(currentShopId) === Number(newShopId);
+
+    if (canOptimisticUpdate) {
+      const existingItems = replaceCart ? [] : prevCart?.items || [];
+      const existingIdx = existingItems.findIndex(
+        (i) => (i.product_id || i.product?.id) === product.id
+      );
+      let nextItems;
+      if (existingIdx > -1) {
+        nextItems = existingItems.map((item, idx) =>
+          idx === existingIdx ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      } else {
+        nextItems = [
+          ...existingItems,
+          {
+            id: `temp-${product.id}`,
+            product_id: product.id,
+            quantity: Math.max(1, quantity),
+            product,
+          },
+        ];
+      }
+      setCart({
+        ...(prevCart || {}),
+        shop: product.shop || prevCart?.shop || { id: newShopId, name: "Grocery Store" },
+        items: nextItems,
+        pricing: calculateGuestPricing(nextItems),
+      });
+    }
+
     try {
       const res = await apiClient.post("/cart/add", {
         productId: product.id,
@@ -232,6 +267,7 @@ export const CartProvider = ({ children }) => {
       });
 
       if (res.data?.needsConfirmation) {
+        setCart(prevCart);
         setReplaceDialog({
           isOpen: true,
           pendingProduct: product,
@@ -250,6 +286,7 @@ export const CartProvider = ({ children }) => {
       showToast(`Added ${product.name} to cart`);
       return { success: true };
     } catch (error) {
+      setCart(prevCart);
       const msg = error.response?.data?.message || "Failed to add item to cart";
       showToast(msg, "error");
       return { success: false, message: msg };
@@ -313,6 +350,25 @@ export const CartProvider = ({ children }) => {
       return;
     }
 
+    const prevCart = cart;
+    if (prevCart?.items) {
+      const nextItems =
+        newQty <= 0
+          ? prevCart.items.filter(
+              (i) => i.id !== cartItemId && i.product_id !== cartItemId && i.product?.id !== cartItemId
+            )
+          : prevCart.items.map((i) =>
+              i.id === cartItemId || i.product_id === cartItemId || i.product?.id === cartItemId
+                ? { ...i, quantity: newQty }
+                : i
+            );
+      setCart({
+        ...prevCart,
+        items: nextItems,
+        pricing: calculateGuestPricing(nextItems),
+      });
+    }
+
     try {
       const res = await apiClient.put(`/cart/item/${cartItemId}`, { quantity: newQty });
       if (res.data?.data?.cart) {
@@ -324,6 +380,7 @@ export const CartProvider = ({ children }) => {
         showToast("Item removed from cart", "info");
       }
     } catch (error) {
+      setCart(prevCart);
       showToast(error.response?.data?.message || "Could not update quantity", "error");
     }
   };
