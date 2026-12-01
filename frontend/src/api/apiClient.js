@@ -1,6 +1,16 @@
 import axios from "axios";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
+const getApiBaseUrl = () => {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host.includes("ruchibazaar.in") || host.includes("ruchibazaar.com")) {
+      return "https://api-store.ruchibazaar.in/api";
+    }
+  }
+  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:7002/api";
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

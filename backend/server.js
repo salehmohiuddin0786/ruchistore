@@ -16,7 +16,7 @@ for (const envKey of requiredEnv) {
   }
 }
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 7002;
 const server = http.createServer(app);
 
 // Initialize Socket.io

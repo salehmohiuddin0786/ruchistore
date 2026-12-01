@@ -1,6 +1,16 @@
 import { io } from "socket.io-client";
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5001";
+const getSocketUrl = () => {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host.includes("ruchibazaar.in") || host.includes("ruchibazaar.com")) {
+      return "https://api-store.ruchibazaar.in";
+    }
+  }
+  return process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:7002";
+};
+
+const SOCKET_URL = getSocketUrl();
 
 let socketInstance = null;
 

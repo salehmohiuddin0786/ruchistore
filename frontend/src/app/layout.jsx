@@ -4,7 +4,7 @@ import { ToastProvider } from "../context/ToastContext";
 import { CartProvider } from "../context/CartContext";
 import AppShell from "../components/AppShell";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ruchistore.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://store.ruchibazaar.in";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

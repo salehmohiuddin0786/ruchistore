@@ -33,14 +33,15 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:7002";
     return [
       {
         source: "/api/:path*",
-        destination: "http://localhost:5001/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
       },
       {
         source: "/uploads/:path*",
-        destination: "http://localhost:5001/uploads/:path*",
+        destination: `${backendUrl}/uploads/:path*`,
       },
     ];
   },
