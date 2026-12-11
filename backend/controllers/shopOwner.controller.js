@@ -12,10 +12,16 @@ const {
   InventoryTransaction,
   DeliveryPartner,
   DeliveryAssignment,
+  ShopPayout,
+  InventoryBalance,
+  PurchaseOrder,
+  PurchaseOrderItem,
+  PurchaseOrderStatusHistory,
+  ReturnInspection,
 } = require("../models");
 const { AppError, asyncHandler } = require("../middleware/error.middleware");
 const { ORDER_STATUSES, validateTransition } = require("../services/orderStateMachine");
-const { releaseInventory } = require("../services/inventoryService");
+const { releaseInventory, getAvailableQty } = require("../services/inventoryService");
 const { assignNextDeliveryPartner } = require("../services/deliveryAssignment.service");
 const { emitOrderEvent } = require("../sockets/socketHandler");
 const { sequelize } = require("../config/db");
@@ -909,7 +915,14 @@ const getEarnings = asyncHandler(async (req, res) => {
   const commissionRate = parseFloat(shop.commission_percentage || 10.0);
   const totalCommission = (grossSales * commissionRate) / 100;
   const netEarnings = grossSales - totalCommission;
-  const netPayable = netEarnings;
+  const withdrawnAmount =
+    (await ShopPayout.sum("amount", {
+      where: {
+        shop_id: shop.id,
+        status: { [Op.in]: ["PROCESSING", "COMPLETED"] },
+      },
+    })) || 0;
+  const netPayable = Math.max(0, netEarnings - parseFloat(withdrawnAmount));
 
   res.json({
     success: true,
@@ -919,6 +932,7 @@ const getEarnings = asyncHandler(async (req, res) => {
       commissionRate,
       totalCommission: Math.round(totalCommission * 100) / 100,
       netEarnings: Math.round(netEarnings * 100) / 100,
+      withdrawnAmount: Math.round(parseFloat(withdrawnAmount) * 100) / 100,
       netPayable: Math.round(netPayable * 100) / 100,
       activeOrdersCount: allActiveOrders.length,
       activeSales: Math.round(activeSales * 100) / 100,
@@ -933,35 +947,91 @@ const requestPayout = asyncHandler(async (req, res) => {
   const shop = await getOwnedShop(req.user.id);
   const { amount, upiId, bankAccountNumber } = req.body;
 
-  const completedOrders = await Order.findAll({
-    where: {
-      shop_id: shop.id,
-      order_status: ORDER_STATUSES.DELIVERED,
-    },
-    attributes: ["subtotal", "total_amount"],
-  });
+  const transaction = await sequelize.transaction();
+  let payout;
+  let requestedAmount;
+  let payoutMethod;
 
-  const grossSales = completedOrders.reduce((sum, o) => sum + parseFloat(o.subtotal || o.total_amount || 0), 0);
-  const commissionRate = parseFloat(shop.commission_percentage || 10.0);
-  const totalCommission = (grossSales * commissionRate) / 100;
-  const netEarnings = grossSales - totalCommission;
+  try {
+    // Lock shop row to serialize concurrent payout requests for the same shop
+    await Shop.findByPk(shop.id, {
+      transaction,
+      lock: transaction.LOCK.UPDATE,
+    });
 
-  if (netEarnings <= 0) {
-    throw new AppError("No available payout balance. Completed sales balance must be greater than ₹0 to withdraw.", 400);
+    const completedOrders = await Order.findAll({
+      where: {
+        shop_id: shop.id,
+        order_status: ORDER_STATUSES.DELIVERED,
+      },
+      attributes: ["subtotal", "total_amount"],
+      transaction,
+    });
+
+    const grossSales = completedOrders.reduce((sum, o) => sum + parseFloat(o.subtotal || o.total_amount || 0), 0);
+    const commissionRate = parseFloat(shop.commission_percentage || 10.0);
+    const totalCommission = (grossSales * commissionRate) / 100;
+    const netEarnings = grossSales - totalCommission;
+
+    const alreadyWithdrawn =
+      (await ShopPayout.sum("amount", {
+        where: {
+          shop_id: shop.id,
+          status: { [Op.in]: ["PROCESSING", "COMPLETED"] },
+        },
+        transaction,
+      })) || 0;
+
+    const availableBalance = Math.round((netEarnings - parseFloat(alreadyWithdrawn)) * 100) / 100;
+
+    if (availableBalance <= 0) {
+      throw new AppError("No available payout balance. Completed sales balance must be greater than ₹0 to withdraw.", 400);
+    }
+
+    const parsedAmount = amount !== undefined && amount !== null && amount !== "" ? parseFloat(amount) : availableBalance;
+    if (isNaN(parsedAmount) || parsedAmount <= 0) {
+      throw new AppError("Invalid payout amount", 400, "INVALID_PAYOUT_AMOUNT");
+    }
+    if (parsedAmount > availableBalance) {
+      throw new AppError(`Requested amount exceeds available balance (₹${availableBalance.toFixed(2)})`, 400, "INSUFFICIENT_BALANCE");
+    }
+
+    requestedAmount = Math.round(parsedAmount * 100) / 100;
+    const payoutRef = `PO-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+    payoutMethod = upiId
+      ? `UPI: ${upiId}`
+      : bankAccountNumber
+        ? `Bank A/C: ***${String(bankAccountNumber).slice(-4)}`
+        : "Registered Store Account";
+
+    payout = await ShopPayout.create(
+      {
+        shop_id: shop.id,
+        requested_by_id: req.user.id,
+        reference_id: payoutRef,
+        amount: requestedAmount,
+        payout_method: payoutMethod,
+        status: "PROCESSING",
+      },
+      { transaction }
+    );
+
+    await transaction.commit();
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
   }
-
-  const requestedAmount = amount ? Math.min(parseFloat(amount), netEarnings) : netEarnings;
-  const payoutRef = `PO-${Date.now().toString().slice(-6)}-${Math.floor(Math.random() * 1000)}`;
 
   res.json({
     success: true,
-    message: `Payout request for ₹${requestedAmount.toFixed(2)} submitted successfully! Ref: ${payoutRef}`,
+    message: `Payout request for ₹${requestedAmount.toFixed(2)} submitted successfully! Ref: ${payout.reference_id}`,
     data: {
-      referenceId: payoutRef,
+      id: payout.id,
+      referenceId: payout.reference_id,
       amount: requestedAmount,
-      payoutMethod: upiId ? `UPI: ${upiId}` : bankAccountNumber ? `Bank A/C: ***${String(bankAccountNumber).slice(-4)}` : "Registered Store Account",
+      payoutMethod,
       estimatedCreditTime: "24-48 business hours",
-      status: "PROCESSING",
+      status: payout.status,
     },
   });
 });
@@ -1207,6 +1277,134 @@ const assignDeliveryPartner = asyncHandler(async (req, res) => {
   }
 });
 
+// Shop-scoped Warehouse Overview (distinguishes SHOP_OWNED vs RUCHI_SUPPLIED)
+const getWarehouseOverview = asyncHandler(async (req, res) => {
+  const shop = await getOwnedShop(req.user.id);
+
+  const [wholesaleCatalogueCount, shopBalances, shopPOs, returns] = await Promise.all([
+    Product.count({ where: { is_b2b_enabled: true } }),
+    InventoryBalance.findAll({
+      where: { owner_type: "SHOP", shop_id: shop.id },
+      include: [{ model: Product, as: "product", attributes: ["id", "name", "sku", "image", "unit", "unit_value"] }],
+    }),
+    PurchaseOrder.findAll({
+      where: { shop_id: shop.id },
+      include: [{ model: PurchaseOrderItem, as: "items" }],
+      order: [["created_at", "DESC"]],
+    }),
+    ReturnInspection.findAll({
+      include: [
+        {
+          model: PurchaseOrder,
+          as: "purchaseOrder",
+          where: { shop_id: shop.id },
+          attributes: ["id", "po_number", "status"],
+        },
+        { model: Product, as: "product", attributes: ["id", "name", "sku"] },
+      ],
+      order: [["created_at", "DESC"]],
+      limit: 30,
+    }),
+  ]);
+
+  const formattedBalances = shopBalances.map((b) => {
+    const plain = b.toJSON();
+    return { ...plain, available_qty: getAvailableQty(plain) };
+  });
+
+  const shopOwnedBalances = formattedBalances.filter((b) => b.stock_source === "SHOP_OWNED");
+  const ruchiSuppliedBalances = formattedBalances.filter((b) => b.stock_source === "RUCHI_SUPPLIED");
+  const lowStockItems = formattedBalances.filter((b) => b.available_qty <= (b.low_stock_threshold || 5));
+
+  const pendingRequests = shopPOs.filter((p) =>
+    ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "PAYMENT_PENDING"].includes(p.status)
+  );
+  const approvedRequests = shopPOs.filter((p) =>
+    ["CONFIRMED", "PAID", "PICKING", "PACKED"].includes(p.status)
+  );
+  const incomingTransfers = shopPOs.filter((p) =>
+    ["READY_FOR_DISPATCH", "READY_FOR_PICKUP", "IN_TRANSIT", "DELIVERED", "COLLECTED"].includes(p.status)
+  );
+  const completedTransfers = shopPOs.filter((p) => p.status === "COMPLETED");
+
+  res.json({
+    success: true,
+    data: {
+      shopId: shop.id,
+      stats: {
+        wholesaleCatalogueCount,
+        shopOwnedSkus: shopOwnedBalances.length,
+        shopOwnedUnits: shopOwnedBalances.reduce((s, b) => s + b.available_qty, 0),
+        ruchiSuppliedSkus: ruchiSuppliedBalances.length,
+        ruchiSuppliedUnits: ruchiSuppliedBalances.reduce((s, b) => s + b.available_qty, 0),
+        pendingRequestsCount: pendingRequests.length,
+        approvedRequestsCount: approvedRequests.length,
+        incomingTransfersCount: incomingTransfers.length,
+        completedTransfersCount: completedTransfers.length,
+        lowStockCount: lowStockItems.length,
+      },
+      lowStockItems,
+      returns,
+    },
+  });
+});
+
+// Shop Owner submits return request against an eligible delivered/completed PO
+const submitWarehouseReturn = asyncHandler(async (req, res) => {
+  const shop = await getOwnedShop(req.user.id);
+  const { purchaseOrderId, productId, returnedQty, reason } = req.body;
+  if (!purchaseOrderId || !productId || !returnedQty || parseInt(returnedQty, 10) <= 0) {
+    throw new AppError("purchaseOrderId, productId, and positive returnedQty are required", 400, "MISSING_FIELDS");
+  }
+
+  const transaction = await sequelize.transaction();
+  let inspection;
+  try {
+    const po = await PurchaseOrder.findByPk(purchaseOrderId, { transaction, lock: transaction.LOCK.UPDATE });
+    if (!po || po.shop_id !== shop.id) {
+      throw new AppError("Purchase order not found for your shop", 404, "PO_NOT_FOUND");
+    }
+    if (!["DELIVERED", "COLLECTED", "COMPLETED"].includes(po.status)) {
+      throw new AppError("Returns can only be requested on delivered or completed orders", 400, "INVALID_STATE");
+    }
+
+    inspection = await ReturnInspection.create(
+      {
+        purchase_order_id: po.id,
+        product_id: productId,
+        returned_qty: parseInt(returnedQty, 10),
+        reason: reason || "Shop owner return request",
+        outcome: "INSPECTION_REQUIRED",
+        inspector_id: null,
+      },
+      { transaction }
+    );
+
+    await po.update({ status: "RETURN_REQUESTED" }, { transaction });
+    await PurchaseOrderStatusHistory.create(
+      {
+        purchase_order_id: po.id,
+        status: "RETURN_REQUESTED",
+        changed_by_id: req.user.id,
+        role: req.user.role,
+        note: `Return requested (${returnedQty} units): ${reason || "N/A"}`,
+      },
+      { transaction }
+    );
+
+    await transaction.commit();
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
+  }
+
+  res.status(201).json({
+    success: true,
+    message: "Return request submitted for warehouse inspection",
+    data: { returnRequest: inspection },
+  });
+});
+
 module.exports = {
   getDashboard,
   getStats: getDashboard,
@@ -1229,4 +1427,6 @@ module.exports = {
   getEarnings,
   requestPayout,
   uploadImage,
+  getWarehouseOverview,
+  submitWarehouseReturn,
 };

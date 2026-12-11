@@ -141,7 +141,7 @@ export default function ShopOwnerEarningsPage() {
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
               Store Revenue & Settlements
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-700 border border-purple-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DC2626]/15 text-[#DC2626] border border-[#DC2626]/30">
               {earningsData.shopName}
             </span>
           </div>
@@ -155,18 +155,18 @@ export default function ShopOwnerEarningsPage() {
           disabled={refreshing}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer shadow-xs self-start sm:self-auto disabled:opacity-50"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-purple-600" : ""}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-[#DC2626]" : ""}`} />
           {refreshing ? "Updating..." : "Refresh Ledger"}
         </button>
       </div>
 
       {/* Main Net Revenue Card */}
-      <div className="bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-purple-900/40 relative overflow-hidden">
-        <div className="absolute right-0 top-0 translate-x-12 -translate-y-8 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-br from-[#191919] via-[#191919] to-[#DC2626] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#DC2626]/30 relative overflow-hidden">
+        <div className="absolute right-0 top-0 translate-x-12 -translate-y-8 w-64 h-64 bg-[#DC2626]/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="space-y-2 z-10">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-purple-400 flex items-center gap-1.5">
-            <Wallet className="w-4 h-4 text-purple-400" /> Net Store Payout Balance
+          <span className="text-xs uppercase font-extrabold tracking-widest text-[#DC2626] flex items-center gap-1.5">
+            <Wallet className="w-4 h-4 text-[#DC2626]" /> Net Store Payout Balance
           </span>
           <div className="text-4xl sm:text-5xl font-black tracking-tight text-white flex items-baseline gap-1">
             <span>₹</span>
@@ -187,7 +187,7 @@ export default function ShopOwnerEarningsPage() {
             disabled={earningsData.netPayable <= 0}
             className={`px-6 py-3.5 rounded-2xl font-black text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2 ${
               earningsData.netPayable > 0
-                ? "bg-purple-600 hover:bg-purple-500 text-white shadow-purple-600/40 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                ? "bg-[#DC2626] hover:bg-[#DC2626] text-white shadow-[#DC2626]/25 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
                 : "bg-slate-800 text-slate-400 cursor-not-allowed border border-slate-700"
             }`}
           >
@@ -270,7 +270,7 @@ export default function ShopOwnerEarningsPage() {
       )}
 
       {/* Order Settlement History */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="ruchi-glass-card rounded-2xl shadow-xs overflow-hidden">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h2 className="text-base font-black text-slate-900 tracking-tight">Delivered Orders Breakdown</h2>
@@ -283,7 +283,7 @@ export default function ShopOwnerEarningsPage() {
 
         {loading ? (
           <div className="p-12 text-center text-slate-400">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-purple-600" />
+            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#DC2626]" />
             <p className="text-xs font-semibold">Loading settlement transactions...</p>
           </div>
         ) : earningsData.orders.length === 0 ? (
@@ -358,8 +358,8 @@ export default function ShopOwnerEarningsPage() {
 
       {/* WITHDRAW MODAL */}
       {showWithdrawModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden">
+        <div className="fixed inset-0 bg-[#191919]/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-black text-slate-900">Withdraw Store Payout</h3>
@@ -374,10 +374,10 @@ export default function ShopOwnerEarningsPage() {
             </div>
 
             <form onSubmit={handleSubmitWithdraw} className="p-6 space-y-4 text-xs">
-              <div className="bg-purple-50 p-4 rounded-2xl border border-purple-100 space-y-1">
-                <span className="text-[11px] font-bold uppercase text-purple-700">Available Payout Amount</span>
-                <p className="text-3xl font-black text-purple-950">₹{earningsData.netPayable.toFixed(2)}</p>
-                <p className="text-[10px] text-purple-600">Standard transfer window: 24 to 48 business hours</p>
+              <div className="bg-[#DC2626]/10 p-4 rounded-2xl border border-[#DC2626]/30 space-y-1">
+                <span className="text-[11px] font-bold uppercase text-[#DC2626]">Available Payout Amount</span>
+                <p className="text-3xl font-black text-[#191919]">₹{earningsData.netPayable.toFixed(2)}</p>
+                <p className="text-[10px] text-[#DC2626]">Standard transfer window: 24 to 48 business hours</p>
               </div>
 
               {/* Method Selector */}
@@ -389,7 +389,7 @@ export default function ShopOwnerEarningsPage() {
                     onClick={() => setWithdrawMethod("upi")}
                     className={`py-2.5 px-3 rounded-xl font-bold border text-xs cursor-pointer transition-all ${
                       withdrawMethod === "upi"
-                        ? "bg-purple-600 text-white border-purple-600 shadow-xs"
+                        ? "bg-[#DC2626] text-white border-[#DC2626]/30 shadow-xs"
                         : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                     }`}
                   >
@@ -400,7 +400,7 @@ export default function ShopOwnerEarningsPage() {
                     onClick={() => setWithdrawMethod("bank")}
                     className={`py-2.5 px-3 rounded-xl font-bold border text-xs cursor-pointer transition-all ${
                       withdrawMethod === "bank"
-                        ? "bg-purple-600 text-white border-purple-600 shadow-xs"
+                        ? "bg-[#DC2626] text-white border-[#DC2626]/30 shadow-xs"
                         : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                     }`}
                   >
@@ -421,7 +421,7 @@ export default function ShopOwnerEarningsPage() {
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
                     placeholder="e.g. 9490140848@paytm or store@okhdfcbank"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-purple-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-[#DC2626]/30"
                   />
                 </div>
               ) : (
@@ -434,7 +434,7 @@ export default function ShopOwnerEarningsPage() {
                       value={accountHolderName}
                       onChange={(e) => setAccountHolderName(e.target.value)}
                       placeholder="e.g. Rafi Nana Kirana"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-purple-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-[#DC2626]/30"
                     />
                   </div>
                   <div>
@@ -445,7 +445,7 @@ export default function ShopOwnerEarningsPage() {
                       value={bankAccountNumber}
                       onChange={(e) => setBankAccountNumber(e.target.value)}
                       placeholder="Enter Bank Account Number"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-purple-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden focus:bg-white focus:border-[#DC2626]/30"
                     />
                   </div>
                   <div>
@@ -456,7 +456,7 @@ export default function ShopOwnerEarningsPage() {
                       value={ifscCode}
                       onChange={(e) => setIfscCode(e.target.value)}
                       placeholder="e.g. HDFC0001234"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden uppercase focus:bg-white focus:border-purple-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold placeholder:text-slate-400 outline-hidden uppercase focus:bg-white focus:border-[#DC2626]/30"
                     />
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export default function ShopOwnerEarningsPage() {
                 <button
                   type="submit"
                   disabled={submittingPayout}
-                  className="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-md shadow-purple-600/20 cursor-pointer transition-colors disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold shadow-md shadow-[#DC2626]/25 cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {submittingPayout ? "Submitting..." : "Confirm Withdrawal"}
                 </button>

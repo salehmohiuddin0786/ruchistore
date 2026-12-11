@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Clock, ArrowLeft, Send } from "lucide-react";
 export default function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#DA2627] transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Store
       </Link>
 
@@ -32,7 +32,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
@@ -44,7 +44,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
@@ -52,7 +52,7 @@ export default function ContactPage() {
                 <p className="text-sm font-semibold text-slate-800">
                   <a href="mailto:support@digitalcrowdtech.in" className="hover:underline">support@digitalcrowdtech.in</a>
                   <br />
-                  <a href="https://digitalcrowdtech.in/#" target="_blank" rel="noreferrer" className="text-xs text-indigo-600 font-bold hover:underline">@digitalcrowdtech</a>
+                  <a href="https://digitalcrowdtech.in/#" target="_blank" rel="noreferrer" className="text-xs text-[#DA2627] font-bold hover:underline">@digitalcrowdtech</a>
                 </p>
               </div>
             </div>

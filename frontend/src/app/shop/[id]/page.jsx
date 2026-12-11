@@ -157,7 +157,7 @@ export default function ShopDetailPage({ params }) {
       {shop && (
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           {/* Banner */}
-          <div className="h-36 sm:h-48 w-full bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 relative overflow-hidden">
+          <div className="h-36 sm:h-48 w-full bg-gradient-to-r from-emerald-600 via-[#B91C1C] to-[#191919] relative overflow-hidden">
             {(shop.cover_image || shop.banner_image || shop.coverImage || shop.bannerImage) && (
               <img
                 src={shop.cover_image || shop.banner_image || shop.coverImage || shop.bannerImage}
@@ -188,7 +188,7 @@ export default function ShopDetailPage({ params }) {
                       className="w-full h-full object-cover rounded-xl"
                     />
                   ) : (
-                    <div className="w-full h-full rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <div className="w-full h-full rounded-xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center">
                       <Store className="w-10 h-10" />
                     </div>
                   )}

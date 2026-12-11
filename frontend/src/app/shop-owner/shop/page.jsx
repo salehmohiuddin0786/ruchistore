@@ -231,7 +231,7 @@ export default function ShopOwnerProfilePage() {
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
               Store Profile & Settings
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-700 border border-purple-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DC2626]/15 text-[#DC2626] border border-[#DC2626]/30">
               {shop?.status || "VERIFIED"}
             </span>
           </div>
@@ -267,8 +267,8 @@ export default function ShopOwnerProfilePage() {
       </div>
 
       {/* Customer Storefront Preview Banner Card */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="relative h-48 sm:h-56 bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 overflow-hidden">
+      <div className="ruchi-glass-card rounded-2xl shadow-xs overflow-hidden">
+        <div className="relative h-48 sm:h-56 bg-gradient-to-r from-[#191919] via-slate-900 to-[#191919] overflow-hidden">
           {formData.bannerImage ? (
             <img
               src={resolveImageUrl(formData.bannerImage)}
@@ -279,9 +279,9 @@ export default function ShopOwnerProfilePage() {
               }}
             />
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-purple-300/40 gap-2">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-[#DC2626]/40 gap-2">
               <Store className="w-16 h-16" />
-              <span className="text-xs font-bold text-purple-200/50">Upload banner below to customize storefront header</span>
+              <span className="text-xs font-bold text-white/80">Upload banner below to customize storefront header</span>
             </div>
           )}
 
@@ -314,7 +314,7 @@ export default function ShopOwnerProfilePage() {
                   }}
                 />
               ) : (
-                <div className="w-full h-full bg-purple-600 text-white flex items-center justify-center font-black text-2xl sm:text-3xl rounded-xl">
+                <div className="w-full h-full bg-[#DC2626] text-white flex items-center justify-center font-black text-2xl sm:text-3xl rounded-xl">
                   {formData.name ? formData.name.charAt(0).toUpperCase() : "R"}
                 </div>
               )}
@@ -335,16 +335,16 @@ export default function ShopOwnerProfilePage() {
               </h2>
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-slate-200 mt-1">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-purple-300" />
+                  <MapPin className="w-3.5 h-3.5 text-[#DC2626]" />
                   {formData.city || "Hyderabad"}, {formData.pincode || "500081"}
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-purple-300" />
+                  <Clock className="w-3.5 h-3.5 text-[#DC2626]" />
                   {formData.openingTime} - {formData.closingTime}
                 </span>
                 <span>•</span>
-                <span className="text-purple-300 font-bold">
+                <span className="text-[#DC2626] font-bold">
                   Commission: {shop?.commission_percentage || 10}%
                 </span>
               </div>
@@ -359,7 +359,7 @@ export default function ShopOwnerProfilePage() {
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="p-2.5 bg-purple-50 text-purple-700 rounded-xl">
+              <div className="p-2.5 bg-[#DC2626]/10 text-[#DC2626] rounded-xl">
                 <UploadCloud className="w-5 h-5" />
               </div>
               <div>
@@ -393,7 +393,7 @@ export default function ShopOwnerProfilePage() {
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                  <ImageIcon className="w-4 h-4 text-purple-600" />
+                  <ImageIcon className="w-4 h-4 text-[#DC2626]" />
                   Store Banner / Cover Photo
                 </label>
                 {formData.bannerImage && (
@@ -433,9 +433,9 @@ export default function ShopOwnerProfilePage() {
               ) : (
                 <div
                   onClick={() => bannerFileRef.current?.click()}
-                  className="h-28 rounded-xl border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/40 hover:bg-purple-50/70 flex flex-col items-center justify-center text-center p-3 cursor-pointer transition-colors"
+                  className="h-28 rounded-xl border-2 border-dashed border-[#DC2626]/30 hover:border-[#DC2626]/30 bg-[#DC2626]/10 hover:bg-[#DC2626]/10 flex flex-col items-center justify-center text-center p-3 cursor-pointer transition-colors"
                 >
-                  <UploadCloud className="w-6 h-6 text-purple-600 mb-1" />
+                  <UploadCloud className="w-6 h-6 text-[#DC2626] mb-1" />
                   <span className="font-bold text-slate-800 text-xs">
                     {uploadingBanner ? "Uploading Banner..." : "Click to Upload Banner Image"}
                   </span>
@@ -447,9 +447,9 @@ export default function ShopOwnerProfilePage() {
                 type="button"
                 onClick={() => bannerFileRef.current?.click()}
                 disabled={uploadingBanner}
-                className="w-full py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-purple-50 hover:border-purple-300 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-[#DC2626]/10 hover:border-[#DC2626]/30 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
               >
-                <Upload className="w-3.5 h-3.5 text-purple-600" />
+                <Upload className="w-3.5 h-3.5 text-[#DC2626]" />
                 {uploadingBanner ? "Uploading File..." : "Choose Banner File"}
               </button>
             </div>
@@ -458,7 +458,7 @@ export default function ShopOwnerProfilePage() {
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                  <Camera className="w-4 h-4 text-purple-600" />
+                  <Camera className="w-4 h-4 text-[#DC2626]" />
                   Store Square Logo / Icon
                 </label>
                 {formData.logo && (
@@ -498,9 +498,9 @@ export default function ShopOwnerProfilePage() {
               ) : (
                 <div
                   onClick={() => logoFileRef.current?.click()}
-                  className="h-28 rounded-xl border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/40 hover:bg-purple-50/70 flex flex-col items-center justify-center text-center p-3 cursor-pointer transition-colors"
+                  className="h-28 rounded-xl border-2 border-dashed border-[#DC2626]/30 hover:border-[#DC2626]/30 bg-[#DC2626]/10 hover:bg-[#DC2626]/10 flex flex-col items-center justify-center text-center p-3 cursor-pointer transition-colors"
                 >
-                  <Store className="w-6 h-6 text-purple-600 mb-1" />
+                  <Store className="w-6 h-6 text-[#DC2626] mb-1" />
                   <span className="font-bold text-slate-800 text-xs">
                     {uploadingLogo ? "Uploading Logo..." : "Click to Upload Store Logo"}
                   </span>
@@ -512,9 +512,9 @@ export default function ShopOwnerProfilePage() {
                 type="button"
                 onClick={() => logoFileRef.current?.click()}
                 disabled={uploadingLogo}
-                className="w-full py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-purple-50 hover:border-purple-300 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-[#DC2626]/10 hover:border-[#DC2626]/30 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
               >
-                <Upload className="w-3.5 h-3.5 text-purple-600" />
+                <Upload className="w-3.5 h-3.5 text-[#DC2626]" />
                 {uploadingLogo ? "Uploading File..." : "Choose Logo File"}
               </button>
             </div>
@@ -524,7 +524,7 @@ export default function ShopOwnerProfilePage() {
         {/* Section 2: Storefront Identity */}
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-            <div className="p-2 bg-purple-50 text-purple-600 rounded-xl">
+            <div className="p-2 bg-[#DC2626]/10 text-[#DC2626] rounded-xl">
               <Store className="w-4 h-4" />
             </div>
             <div>
@@ -545,7 +545,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Rafi nana Kirana"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-sm placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-sm placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -559,7 +559,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Fresh groceries, daily essentials, and quick home delivery to your doorstep."
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-semibold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-semibold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -576,7 +576,7 @@ export default function ShopOwnerProfilePage() {
                   onChange={(e) => setFormData({ ...formData, minOrderAmount: e.target.value })}
                   placeholder="0.00"
                   style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
                 />
                 <span className="text-[10px] text-slate-400 block mt-1">
                   Orders below this value will not be accepted. Set 0 for no limit.
@@ -593,7 +593,7 @@ export default function ShopOwnerProfilePage() {
                   onChange={(e) => setFormData({ ...formData, estimatedDeliveryTime: e.target.value })}
                   placeholder="e.g. 15-20 min"
                   style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
                 />
                 <span className="text-[10px] text-slate-400 block mt-1">
                   Shown to customers in the store list and checkout.
@@ -627,7 +627,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="e.g. 9490140848"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -641,7 +641,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="e.g. owner@store.com"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -655,7 +655,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, openingTime: e.target.value })}
                 placeholder="06:00 AM"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -669,7 +669,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, closingTime: e.target.value })}
                 placeholder="11:00 PM"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
           </div>
@@ -699,7 +699,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                 placeholder="e.g. Shop #4, Main Road, Market Area, Adilabad"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -712,7 +712,7 @@ export default function ShopOwnerProfilePage() {
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                   placeholder="Hyderabad"
                   style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
                 />
               </div>
 
@@ -724,7 +724,7 @@ export default function ShopOwnerProfilePage() {
                   onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                   placeholder="Telangana"
                   style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
                 />
               </div>
 
@@ -736,7 +736,7 @@ export default function ShopOwnerProfilePage() {
                   onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
                   placeholder="500081"
                   style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
                 />
               </div>
             </div>
@@ -746,7 +746,7 @@ export default function ShopOwnerProfilePage() {
         {/* Section 5: Compliance & GST */}
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+            <div className="p-2 bg-[#DC2626]/10 text-[#DC2626] rounded-xl">
               <FileText className="w-4 h-4" />
             </div>
             <div>
@@ -766,7 +766,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, gstNumber: e.target.value.toUpperCase() })}
                 placeholder="e.g. 36AAAAA0000A1Z5"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden uppercase focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden uppercase focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
 
@@ -780,7 +780,7 @@ export default function ShopOwnerProfilePage() {
                 onChange={(e) => setFormData({ ...formData, panNumber: e.target.value.toUpperCase() })}
                 placeholder="e.g. ABCDE1234F"
                 style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden uppercase focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-bold text-xs placeholder:text-slate-400 outline-hidden uppercase focus:border-[#DC2626]/30 focus:ring-2 focus:ring-[#DC2626]/20 transition-all shadow-xs"
               />
             </div>
           </div>
@@ -791,7 +791,7 @@ export default function ShopOwnerProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-8 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-purple-600/30 flex items-center gap-2 transition-all cursor-pointer hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+            className="px-8 py-3.5 rounded-2xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-xs sm:text-sm shadow-lg shadow-[#DC2626]/25 flex items-center gap-2 transition-all cursor-pointer hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             {saving ? "Saving Store Details..." : "Save Store Details"}

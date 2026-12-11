@@ -81,6 +81,7 @@ const Coupon = require("./Coupon")(sequelize);
 const CouponUsage = require("./CouponUsage")(sequelize);
 const Payment = require("./Payment")(sequelize);
 const Refund = require("./Refund")(sequelize);
+const ShopPayout = require("./ShopPayout")(sequelize);
 const Review = require("./Review")(sequelize);
 const ProductReview = require("./ProductReview")(sequelize);
 const FavoriteShop = require("./FavoriteShop")(sequelize);
@@ -92,6 +93,44 @@ const Offer = require("./Offer")(sequelize);
 const SupportTicket = require("./SupportTicket")(sequelize);
 const SupportMessage = require("./SupportMessage")(sequelize);
 const OtpCode = require("./OtpCode")(sequelize);
+const Warehouse = require("./Warehouse")(sequelize);
+const InventoryBalance = require("./InventoryBalance")(sequelize);
+const StockMovement = require("./StockMovement")(sequelize);
+const OrderItemAllocation = require("./OrderItemAllocation")(sequelize);
+const WholesalePrice = require("./WholesalePrice")(sequelize);
+const PriceTier = require("./PriceTier")(sequelize);
+const ShopPricingOverride = require("./ShopPricingOverride")(sequelize);
+const B2BCart = require("./B2BCart")(sequelize);
+const B2BCartItem = require("./B2BCartItem")(sequelize);
+const PurchaseOrder = require("./PurchaseOrder")(sequelize);
+const PurchaseOrderItem = require("./PurchaseOrderItem")(sequelize);
+const PurchaseOrderStatusHistory = require("./PurchaseOrderStatusHistory")(sequelize);
+const Supplier = require("./Supplier")(sequelize);
+const SupplierPurchaseOrder = require("./SupplierPurchaseOrder")(sequelize);
+const GoodsReceipt = require("./GoodsReceipt")(sequelize);
+const GoodsReceiptItem = require("./GoodsReceiptItem")(sequelize);
+const B2BDelivery = require("./B2BDelivery")(sequelize);
+const Invoice = require("./Invoice")(sequelize);
+const CreditAccount = require("./CreditAccount")(sequelize);
+const CreditTransaction = require("./CreditTransaction")(sequelize);
+const AuditLog = require("./AuditLog")(sequelize);
+const WarehouseLocation = require("./WarehouseLocation")(sequelize);
+const StockAdjustmentRequest = require("./StockAdjustmentRequest")(sequelize);
+const WarehousePackage = require("./WarehousePackage")(sequelize);
+const WarehouseTask = require("./WarehouseTask")(sequelize);
+const ChartOfAccount = require("./ChartOfAccount")(sequelize);
+const FinanceAccount = require("./FinanceAccount")(sequelize);
+const FinanceTransaction = require("./FinanceTransaction")(sequelize);
+const JournalEntry = require("./JournalEntry")(sequelize);
+const JournalEntryLine = require("./JournalEntryLine")(sequelize);
+const FiscalPeriod = require("./FiscalPeriod")(sequelize);
+const FinanceBudget = require("./FinanceBudget")(sequelize);
+const BankReconciliationItem = require("./BankReconciliationItem")(sequelize);
+const ShopStaff = require("./ShopStaff")(sequelize);
+const IntegrationEvent = require("./IntegrationEvent")(sequelize);
+const StockTransfer = require("./StockTransfer")(sequelize);
+const StockTransferItem = require("./StockTransferItem")(sequelize);
+const ReturnInspection = require("./ReturnInspection")(sequelize);
 
 /* ================= ASSOCIATIONS DEFINITIONS ================= */
 const initAssociations = () => {
@@ -219,12 +258,134 @@ const initAssociations = () => {
   /* ---------- PAYMENTS & REFUNDS ---------- */
   Payment.hasMany(Refund, { foreignKey: "payment_id", as: "refunds" });
   Refund.belongsTo(Payment, { foreignKey: "payment_id", as: "payment" });
+  Shop.hasMany(ShopPayout, { foreignKey: "shop_id", as: "payouts" });
+  ShopPayout.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
 
   /* ---------- SUPPORT ---------- */
   SupportTicket.hasMany(SupportMessage, { foreignKey: "ticket_id", as: "messages" });
   SupportMessage.belongsTo(SupportTicket, { foreignKey: "ticket_id", as: "ticket" });
   SupportTicket.belongsTo(User, { foreignKey: "user_id", as: "user" });
   SupportTicket.belongsTo(Order, { foreignKey: "order_id", as: "order" });
+
+  /* ---------- PHASE 3: CENTRALIZED INVENTORY & WHOLESALE PRICING ---------- */
+  Warehouse.belongsTo(User, { foreignKey: "manager_user_id", as: "manager" });
+  Warehouse.hasMany(InventoryBalance, { foreignKey: "warehouse_id", as: "inventoryBalances" });
+  InventoryBalance.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  InventoryBalance.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  InventoryBalance.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  Product.hasMany(InventoryBalance, { foreignKey: "product_id", as: "inventoryBalances" });
+
+  InventoryBalance.hasMany(StockMovement, { foreignKey: "balance_id", as: "movements" });
+  StockMovement.belongsTo(InventoryBalance, { foreignKey: "balance_id", as: "balance" });
+  StockMovement.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+
+  OrderItem.hasMany(OrderItemAllocation, { foreignKey: "order_item_id", as: "allocations" });
+  OrderItemAllocation.belongsTo(OrderItem, { foreignKey: "order_item_id", as: "orderItem" });
+  OrderItemAllocation.belongsTo(InventoryBalance, { foreignKey: "balance_id", as: "balance" });
+
+  Product.hasOne(WholesalePrice, { foreignKey: "product_id", as: "wholesalePrice" });
+  WholesalePrice.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  WholesalePrice.hasMany(PriceTier, { foreignKey: "wholesale_price_id", as: "tiers" });
+  PriceTier.belongsTo(WholesalePrice, { foreignKey: "wholesale_price_id", as: "wholesalePrice" });
+
+  Shop.hasMany(ShopPricingOverride, { foreignKey: "shop_id", as: "pricingOverrides" });
+  ShopPricingOverride.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  ShopPricingOverride.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+
+  /* ---------- PHASE 5: B2B WHOLESALE & PURCHASE ORDERS ---------- */
+  Shop.hasOne(B2BCart, { foreignKey: "shop_id", as: "b2bCart" });
+  B2BCart.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  B2BCart.hasMany(B2BCartItem, { foreignKey: "cart_id", as: "items" });
+  B2BCartItem.belongsTo(B2BCart, { foreignKey: "cart_id", as: "cart" });
+  B2BCartItem.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+
+  Shop.hasMany(PurchaseOrder, { foreignKey: "shop_id", as: "purchaseOrders" });
+  PurchaseOrder.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  PurchaseOrder.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  PurchaseOrder.hasMany(PurchaseOrderItem, { foreignKey: "purchase_order_id", as: "items" });
+  PurchaseOrderItem.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+  PurchaseOrderItem.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  PurchaseOrder.hasMany(PurchaseOrderStatusHistory, { foreignKey: "purchase_order_id", as: "statusHistory" });
+  PurchaseOrderStatusHistory.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+
+  /* ---------- PHASE 6: WAREHOUSE, SUPPLIERS & B2B DISPATCH ---------- */
+  Supplier.hasMany(SupplierPurchaseOrder, { foreignKey: "supplier_id", as: "supplierOrders" });
+  SupplierPurchaseOrder.belongsTo(Supplier, { foreignKey: "supplier_id", as: "supplier" });
+  SupplierPurchaseOrder.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+
+  GoodsReceipt.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  GoodsReceipt.belongsTo(Supplier, { foreignKey: "supplier_id", as: "supplier" });
+  GoodsReceipt.hasMany(GoodsReceiptItem, { foreignKey: "goods_receipt_id", as: "items" });
+  GoodsReceiptItem.belongsTo(GoodsReceipt, { foreignKey: "goods_receipt_id", as: "goodsReceipt" });
+  GoodsReceiptItem.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+
+  PurchaseOrder.hasOne(B2BDelivery, { foreignKey: "purchase_order_id", as: "b2bDelivery" });
+  B2BDelivery.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+  B2BDelivery.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+
+  /* ---------- PHASE 7: FINANCE, INVOICES, CREDIT & AUDIT ---------- */
+  Invoice.belongsTo(Order, { foreignKey: "order_id", as: "order" });
+  Invoice.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+  Invoice.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+
+  Shop.hasOne(CreditAccount, { foreignKey: "shop_id", as: "creditAccount" });
+  CreditAccount.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  CreditAccount.hasMany(CreditTransaction, { foreignKey: "credit_account_id", as: "transactions" });
+  CreditTransaction.belongsTo(CreditAccount, { foreignKey: "credit_account_id", as: "creditAccount" });
+
+  /* ---------- WMS CENTRAL WAREHOUSE EXTENSIONS ---------- */
+  Warehouse.hasMany(WarehouseLocation, { foreignKey: "warehouse_id", as: "locations" });
+  WarehouseLocation.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  WarehouseLocation.hasMany(InventoryBalance, { foreignKey: "location_id", as: "balances" });
+  InventoryBalance.belongsTo(WarehouseLocation, { foreignKey: "location_id", as: "location" });
+
+  StockAdjustmentRequest.belongsTo(InventoryBalance, { foreignKey: "balance_id", as: "balance" });
+  StockAdjustmentRequest.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  StockAdjustmentRequest.belongsTo(User, { foreignKey: "requested_by_id", as: "requestedBy" });
+  StockAdjustmentRequest.belongsTo(User, { foreignKey: "reviewed_by_id", as: "reviewedBy" });
+
+  PurchaseOrder.hasMany(WarehousePackage, { foreignKey: "purchase_order_id", as: "packages" });
+  WarehousePackage.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+  WarehousePackage.belongsTo(User, { foreignKey: "packed_by_id", as: "packedBy" });
+
+  Warehouse.hasMany(WarehouseTask, { foreignKey: "warehouse_id", as: "tasks" });
+  WarehouseTask.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  WarehouseTask.belongsTo(User, { foreignKey: "assigned_to_id", as: "assignedTo" });
+  WarehouseTask.belongsTo(User, { foreignKey: "assigned_by_id", as: "assignedBy" });
+
+  PurchaseOrder.hasMany(ReturnInspection, { foreignKey: "purchase_order_id", as: "returnInspections" });
+  ReturnInspection.belongsTo(PurchaseOrder, { foreignKey: "purchase_order_id", as: "purchaseOrder" });
+  ReturnInspection.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  ReturnInspection.belongsTo(User, { foreignKey: "inspector_id", as: "inspector" });
+
+  // Finance ERP Associations
+  ChartOfAccount.hasMany(FinanceAccount, { foreignKey: "coa_account_id", as: "financeAccounts" });
+  FinanceAccount.belongsTo(ChartOfAccount, { foreignKey: "coa_account_id", as: "coaAccount" });
+
+  FinanceTransaction.belongsTo(FinanceAccount, { foreignKey: "source_account_id", as: "sourceAccount" });
+  FinanceTransaction.belongsTo(FinanceAccount, { foreignKey: "destination_account_id", as: "destinationAccount" });
+  FinanceTransaction.belongsTo(User, { foreignKey: "created_by_id", as: "createdBy" });
+  FinanceTransaction.belongsTo(User, { foreignKey: "approved_by_id", as: "approvedBy" });
+
+  JournalEntry.hasMany(JournalEntryLine, { foreignKey: "journal_entry_id", as: "lines" });
+  JournalEntryLine.belongsTo(JournalEntry, { foreignKey: "journal_entry_id", as: "journalEntry" });
+  ChartOfAccount.hasMany(JournalEntryLine, { foreignKey: "coa_account_id", as: "journalLines" });
+  JournalEntryLine.belongsTo(ChartOfAccount, { foreignKey: "coa_account_id", as: "account" });
+  JournalEntry.belongsTo(FiscalPeriod, { foreignKey: "fiscal_period_id", as: "fiscalPeriod" });
+
+  BankReconciliationItem.belongsTo(FinanceAccount, { foreignKey: "finance_account_id", as: "financeAccount" });
+  BankReconciliationItem.belongsTo(FinanceTransaction, { foreignKey: "matched_transaction_id", as: "matchedTransaction" });
+
+  Shop.hasMany(ShopStaff, { foreignKey: "shop_id", as: "staffMembers" });
+  ShopStaff.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+
+  // Stock Transfers (Warehouse -> Delivery -> Shop)
+  StockTransfer.hasMany(StockTransferItem, { foreignKey: "stock_transfer_id", as: "items" });
+  StockTransferItem.belongsTo(StockTransfer, { foreignKey: "stock_transfer_id", as: "transfer" });
+  StockTransferItem.belongsTo(Product, { foreignKey: "product_id", as: "product" });
+  StockTransfer.belongsTo(Warehouse, { foreignKey: "warehouse_id", as: "warehouse" });
+  StockTransfer.belongsTo(Shop, { foreignKey: "shop_id", as: "shop" });
+  StockTransfer.belongsTo(DeliveryPartner, { foreignKey: "delivery_partner_id", as: "deliveryPartner" });
 };
 
 // Initialize associations
@@ -254,6 +415,45 @@ module.exports = {
   CouponUsage,
   Payment,
   Refund,
+  ShopPayout,
+  Warehouse,
+  InventoryBalance,
+  StockMovement,
+  OrderItemAllocation,
+  WholesalePrice,
+  PriceTier,
+  ShopPricingOverride,
+  B2BCart,
+  B2BCartItem,
+  PurchaseOrder,
+  PurchaseOrderItem,
+  PurchaseOrderStatusHistory,
+  Supplier,
+  SupplierPurchaseOrder,
+  GoodsReceipt,
+  GoodsReceiptItem,
+  B2BDelivery,
+  Invoice,
+  CreditAccount,
+  CreditTransaction,
+  AuditLog,
+  WarehouseLocation,
+  StockAdjustmentRequest,
+  WarehousePackage,
+  WarehouseTask,
+  ChartOfAccount,
+  FinanceAccount,
+  FinanceTransaction,
+  JournalEntry,
+  JournalEntryLine,
+  FiscalPeriod,
+  FinanceBudget,
+  BankReconciliationItem,
+  ShopStaff,
+  IntegrationEvent,
+  StockTransfer,
+  StockTransferItem,
+  ReturnInspection,
   Review,
   ProductReview,
   FavoriteShop,

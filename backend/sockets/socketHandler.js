@@ -36,7 +36,10 @@ const initSocket = (server) => {
         return next(new Error("Authentication token required"));
       }
 
-      const secret = process.env.JWT_SECRET || "ruchistore_super_secret_jwt_key_2026_xyz";
+      const secret = process.env.JWT_SECRET;
+      if (!secret) {
+        return next(new Error("Server authentication configuration error"));
+      }
       const decoded = jwt.verify(token, secret);
       const user = await User.findByPk(decoded.id);
 

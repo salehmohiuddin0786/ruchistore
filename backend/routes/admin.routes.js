@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const adminController = require("../controllers/admin.controller");
+const stockTransferController = require("../controllers/stockTransfer.controller");
 const { protect, authorize } = require("../middleware/auth.middleware");
 const { uploadDocument } = require("../middleware/upload.middleware");
 
@@ -55,5 +56,9 @@ router.put("/support/:id/resolve", adminController.resolveSupportTicket);
 
 // Refunds
 router.post("/refunds", adminController.processRefund);
+
+// System-wide Integration Health & Event Queue
+router.get("/integration-health", stockTransferController.getIntegrationHealth);
+router.post("/integration-events/:id/retry", stockTransferController.retryEvent);
 
 module.exports = router;

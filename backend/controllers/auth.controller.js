@@ -5,12 +5,21 @@ const { User, Cart, DeliveryPartner, Shop } = require("../models");
 const { AppError, asyncHandler } = require("../middleware/error.middleware");
 const { sendOtp, verifyOtp } = require("../services/smsService");
 
-const generateTokens = (user) => {
-  const secret = process.env.JWT_SECRET || "ruchistore_super_secret_jwt_key_2026_xyz";
-  const refreshSecret = process.env.JWT_REFRESH_SECRET || "ruchistore_refresh_jwt_key_2026_abc";
+const generateTokens = (user, options = {}) => {
+  const secret = process.env.JWT_SECRET;
+  const refreshSecret = process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET;
+  if (!secret || !refreshSecret) {
+    throw new AppError("JWT configuration is missing", 500, "AUTH_CONFIG_ERROR");
+  }
 
   const token = jwt.sign(
-    { id: user.id, role: user.role, email: user.email, phone: user.phone },
+    {
+      id: user.id,
+      role: user.role,
+      email: user.email,
+      phone: user.phone,
+      isDemo: Boolean(options.isDemo),
+    },
     secret,
     { expiresIn: process.env.JWT_EXPIRES_IN || "30m" }
   );
@@ -208,8 +217,8 @@ const register = asyncHandler(async (req, res) => {
     hashedPassword = await bcrypt.hash(password, salt);
   }
 
-  // Public signup can only create CUSTOMER, or request SHOP_OWNER / DELIVERY_PARTNER with pending status
-  const assignedRole = ["SHOP_OWNER", "DELIVERY_PARTNER"].includes(role) ? role : "CUSTOMER";
+  // Public /register only creates CUSTOMER accounts; partners must use /register-shop or /register-delivery
+  const assignedRole = "CUSTOMER";
 
   const user = await User.create({
     name,
@@ -578,6 +587,174 @@ const registerDelivery = asyncHandler(async (req, res) => {
   });
 });
 
+const DEMO_ROLE_CONFIG = {
+  ADMIN: {
+    role: "ADMIN",
+    label: "Super Admin",
+    description: "Platform analytics, users, shops, B2B & P&L",
+    email: "demo.admin@ruchistore.local",
+    phone: "9000000001",
+    name: "Demo Super Admin",
+    redirectPath: "/admin/dashboard",
+  },
+  SHOP_OWNER: {
+    role: "SHOP_OWNER",
+    label: "Shop Owner",
+    description: "Storefront B2C orders, dual inventory & B2B wholesale",
+    email: "demo.owner@ruchistore.local",
+    phone: "9000000002",
+    name: "Demo Shop Owner",
+    redirectPath: "/shop-owner/dashboard",
+  },
+  CUSTOMER: {
+    role: "CUSTOMER",
+    label: "Customer",
+    description: "Retail browsing, cart, COD checkout & live tracking",
+    email: "demo.customer@ruchistore.local",
+    phone: "9000000003",
+    name: "Demo Customer",
+    redirectPath: "/",
+  },
+  DELIVERY_PARTNER: {
+    role: "DELIVERY_PARTNER",
+    label: "Delivery Partner",
+    description: "B2C delivery assignments, pickup & OTP completion",
+    email: "demo.delivery@ruchistore.local",
+    phone: "9000000004",
+    name: "Demo Delivery Partner",
+    redirectPath: "/delivery/dashboard",
+  },
+  WAREHOUSE_STAFF: {
+    role: "WAREHOUSE_STAFF",
+    label: "Warehouse Staff",
+    description: "Goods receiving, picking, packing & adjustment requests",
+    email: "demo.warehouse@ruchistore.local",
+    phone: "9000000005",
+    name: "Demo Warehouse Staff",
+    redirectPath: "/warehouse/dashboard",
+  },
+  WAREHOUSE_MANAGER: {
+    role: "WAREHOUSE_MANAGER",
+    label: "Warehouse Manager",
+    description: "Approve stock adjustments, assign tasks, manage locations & reports",
+    email: "demo.whmanager@ruchistore.local",
+    phone: "9000000007",
+    name: "Demo Warehouse Manager",
+    redirectPath: "/warehouse/dashboard",
+  },
+  FINANCE_ADMIN: {
+    role: "FINANCE_ADMIN",
+    label: "Finance / Operations",
+    description: "B2B/B2C P&L, settlements, credit accounts & invoices",
+    email: "demo.finance@ruchistore.local",
+    phone: "9000000006",
+    name: "Demo Finance Lead",
+    redirectPath: "/finance/dashboard",
+  },
+};
+
+const isDemoModeEnabled = () =>
+  process.env.NODE_ENV !== "production" || process.env.ENABLE_DEMO_LOGIN === "true";
+
+// Discover supported demo roles
+const getDemoRoles = asyncHandler(async (req, res) => {
+  if (!isDemoModeEnabled()) {
+    return res.json({ success: true, data: { enabled: false, roles: [] } });
+  }
+  const roles = Object.values(DEMO_ROLE_CONFIG).map(({ role, label, description, redirectPath }) => ({
+    role,
+    label,
+    description,
+    redirectPath,
+  }));
+  res.json({ success: true, data: { enabled: true, roles } });
+});
+
+// One-click authenticated demo login for supported portals
+const demoLogin = asyncHandler(async (req, res) => {
+  if (!isDemoModeEnabled()) {
+    throw new AppError("Demo login is disabled in this environment", 403, "DEMO_DISABLED");
+  }
+
+  const requestedRole = String(req.body?.role || "").toUpperCase();
+  const cfg = DEMO_ROLE_CONFIG[requestedRole];
+  if (!cfg) {
+    throw new AppError("Unsupported demo role requested", 400, "INVALID_DEMO_ROLE");
+  }
+
+  let user = await User.findOne({
+    where: {
+      [Op.or]: [{ email: cfg.email }, { phone: cfg.phone }],
+    },
+  });
+
+  if (!user) {
+    const randomPass = await bcrypt.hash(`Demo#${Date.now()}#${Math.random()}`, 10);
+    user = await User.create({
+      name: cfg.name,
+      email: cfg.email,
+      phone: cfg.phone,
+      password: randomPass,
+      role: cfg.role,
+      is_verified: true,
+      is_blocked: false,
+    });
+  } else if (user.role !== cfg.role) {
+    await user.update({ role: cfg.role });
+  }
+
+  if (cfg.role === "CUSTOMER") {
+    await Cart.findOrCreate({ where: { user_id: user.id } });
+  } else if (cfg.role === "SHOP_OWNER") {
+    await Shop.findOrCreate({
+      where: { owner_id: user.id },
+      defaults: {
+        name: "Demo Fresh Mart",
+        slug: "demo-fresh-mart",
+        phone: cfg.phone,
+        email: cfg.email,
+        address: "Plot 42, Jubilee Hills Road",
+        city: "Hyderabad",
+        state: "Telangana",
+        pincode: "500033",
+        status: "APPROVED",
+        is_open: true,
+      },
+    });
+  } else if (cfg.role === "DELIVERY_PARTNER") {
+    await DeliveryPartner.findOrCreate({
+      where: { user_id: user.id },
+      defaults: {
+        vehicle_type: "BIKE",
+        vehicle_number: "TS09DEMO01",
+        status: "APPROVED",
+        is_online: true,
+      },
+    });
+  }
+
+  const { token, refreshToken } = generateTokens(user, { isDemo: true });
+  setTokenCookie(res, token);
+
+  res.json({
+    success: true,
+    message: `Signed in as ${cfg.label} (Demo Mode)`,
+    data: {
+      user: {
+        id: user.id,
+        name: user.name,
+        phone: user.phone,
+        email: user.email,
+        role: user.role,
+        is_demo: true,
+      },
+      token,
+      refreshToken,
+      redirectPath: cfg.redirectPath,
+    },
+  });
+});
+
 module.exports = {
   requestOtp,
   verifyOtpAndLogin,
@@ -589,4 +766,6 @@ module.exports = {
   registerDelivery,
   getMe,
   logout,
+  getDemoRoles,
+  demoLogin,
 };

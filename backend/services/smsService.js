@@ -41,13 +41,15 @@ const sendOtp = async (phone) => {
     is_used: false,
   });
 
-  // Development delivery logging
-  console.log(`\n==============================================`);
-  console.log(`📱 [RUCHI STORE DEV SMS]`);
-  console.log(`To: ${phone}`);
-  console.log(`Your Verification Code is: ${rawOtp}`);
-  console.log(`Valid for 5 minutes. Do not share with anyone.`);
-  console.log(`==============================================\n`);
+  // Development delivery logging only
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`\n==============================================`);
+    console.log(`📱 [RUCHI STORE DEV SMS]`);
+    console.log(`To: ${phone}`);
+    console.log(`Your Verification Code is: ${rawOtp}`);
+    console.log(`Valid for 5 minutes. Do not share with anyone.`);
+    console.log(`==============================================\n`);
+  }
 
   return { success: true, message: "OTP sent successfully" };
 };

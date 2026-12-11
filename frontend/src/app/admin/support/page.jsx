@@ -44,13 +44,13 @@ export default function AdminSupportPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white tracking-tight">Customer Support & Grievances</h1>
-        <p className="text-xs text-slate-400">Resolve customer inquiries, damaged item reports, and order issues</p>
+        <h1 className="text-2xl font-black text-[#191919] tracking-tight">Customer Support & Grievances</h1>
+        <p className="text-xs text-[#6B7280]">Resolve customer inquiries, damaged item reports, and order issues</p>
       </div>
 
       <div className="space-y-3">
         {tickets.length === 0 && !loading ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-400 space-y-2">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-12 text-center text-[#6B7280] space-y-2">
             <HelpCircle className="w-12 h-12 text-slate-600 mx-auto" />
             <p className="text-sm font-bold">No support tickets pending</p>
           </div>
@@ -58,13 +58,13 @@ export default function AdminSupportPage() {
           tickets.map((t) => (
             <div
               key={t.id}
-              className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3"
+              className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-5 space-y-3"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-sm">{t.subject}</span>
+                  <span className="font-bold text-[#191919] text-sm">{t.subject}</span>
                   {t.orderNumber && (
-                    <span className="text-[11px] font-mono text-indigo-400 bg-indigo-950/60 px-2 py-0.5 rounded-md border border-indigo-800">
+                    <span className="text-[11px] font-mono text-[#DA2627] bg-[#DA2627]/10 px-2 py-0.5 rounded-md border border-[#DA2627]/30">
                       Order #{t.orderNumber}
                     </span>
                   )}
@@ -72,19 +72,19 @@ export default function AdminSupportPage() {
                 <span
                   className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
                     t.status === "RESOLVED"
-                      ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                      : "bg-amber-950 text-amber-400 border border-amber-800"
+                      ? "bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/25"
+                      : "bg-[#F59E0B]/10 text-[#B45309] border border-[#F59E0B]/30"
                   }`}
                 >
                   {t.status || "OPEN"}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-2xl border border-slate-800/80">
+              <p className="text-xs text-[#191919] leading-relaxed bg-[#F8F8F8] p-3 rounded-2xl border border-[#E5E7EB]">
                 {t.message}
               </p>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+              <div className="flex items-center justify-between text-[11px] text-[#6B7280] pt-1">
                 <span>Created: {new Date(t.createdAt).toLocaleDateString()}</span>
                 {t.status !== "RESOLVED" && (
                   <button

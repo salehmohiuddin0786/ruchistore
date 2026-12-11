@@ -79,7 +79,7 @@ export default function ProtectedRoute({
             <h2 className="text-xl font-black text-slate-900 tracking-tight">Access Restricted</h2>
             <p className="text-xs text-slate-500">
               You are signed in as <strong className="text-slate-800">{user?.role}</strong> ({user?.phone || user?.email}). This area requires permission for:{" "}
-              <span className="font-bold text-purple-700">{allowedRoles.join(" or ")}</span>.
+              <span className="font-bold text-[#DA2627]">{allowedRoles.join(" or ")}</span>.
             </p>
           </div>
 

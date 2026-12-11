@@ -106,13 +106,13 @@ export default function AdminCouponsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Global Offers & Coupons</h1>
-          <p className="text-xs text-slate-400">Platform-wide discount promo codes for quick-commerce users</p>
+          <h1 className="text-2xl font-black text-[#191919] tracking-tight">Global Offers & Coupons</h1>
+          <p className="text-xs text-[#6B7280]">Platform-wide discount promo codes for quick-commerce users</p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Add Coupon
         </button>
@@ -120,93 +120,93 @@ export default function AdminCouponsPage() {
 
       {/* Add Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4 text-xs text-slate-300">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h2 className="text-sm font-bold text-white">Create Global Coupon</h2>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-500">✕</button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191919]/60 backdrop-blur-xs">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-5 sm:p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl space-y-4 text-xs text-[#191919]">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
+              <h2 className="text-sm font-bold text-[#191919]">Create Global Coupon</h2>
+              <button onClick={() => setShowAddModal(false)} className="text-[#6B7280]">✕</button>
             </div>
 
             <form onSubmit={handleCreateCoupon} className="space-y-3">
               <div>
-                <label className="font-bold text-slate-300 block mb-1">Coupon Code *</label>
+                <label className="font-bold text-[#191919] block mb-1">Coupon Code *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. MONSOON30"
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono uppercase text-white outline-hidden"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] font-mono uppercase text-[#191919] outline-hidden"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-300 block mb-1">Discount Type</label>
+                  <label className="font-bold text-[#191919] block mb-1">Discount Type</label>
                   <select
                     value={formData.discountType}
                     onChange={(e) => setFormData({ ...formData, discountType: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED">Flat Rupee (₹)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold text-slate-300 block mb-1">Discount Value *</label>
+                  <label className="font-bold text-[#191919] block mb-1">Discount Value *</label>
                   <input
                     type="number"
                     required
                     value={formData.discountValue}
                     onChange={(e) => setFormData({ ...formData, discountValue: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-300 block mb-1">Min Order Amount (₹)</label>
+                  <label className="font-bold text-[#191919] block mb-1">Min Order Amount (₹)</label>
                   <input
                     type="number"
                     value={formData.minOrderAmount}
                     onChange={(e) => setFormData({ ...formData, minOrderAmount: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden"
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-300 block mb-1">Max Discount (₹)</label>
+                  <label className="font-bold text-[#191919] block mb-1">Max Discount (₹)</label>
                   <input
                     type="number"
                     value={formData.maxDiscountAmount}
                     onChange={(e) => setFormData({ ...formData, maxDiscountAmount: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-bold text-slate-300 block mb-1">Description</label>
+                <label className="font-bold text-[#191919] block mb-1">Description</label>
                 <input
                   type="text"
                   placeholder="Offer banner text"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white outline-hidden"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E7EB]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white"
+                  className="px-4 py-2 rounded-xl text-[#6B7280] hover:text-[#191919]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-500"
+                  className="px-5 py-2 rounded-xl bg-[#DA2627] text-white font-bold hover:bg-[#B91C1C]"
                 >
                   Save Coupon
                 </button>
@@ -220,14 +220,14 @@ export default function AdminCouponsPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-40 rounded-3xl bg-slate-900 border border-slate-800 animate-pulse" />
+            <div key={i} className="h-40 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] animate-pulse" />
           ))}
         </div>
       ) : !Array.isArray(coupons) || coupons.length === 0 ? (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-400 space-y-2">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-12 text-center text-[#6B7280] space-y-2">
           <Tag className="w-10 h-10 text-slate-600 mx-auto" />
-          <h3 className="text-sm font-bold text-white">No Coupons Configured</h3>
-          <p className="text-xs text-slate-500">Create promotional discount codes for your customers.</p>
+          <h3 className="text-sm font-bold text-[#191919]">No Coupons Configured</h3>
+          <p className="text-xs text-[#6B7280]">Create promotional discount codes for your customers.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -240,30 +240,30 @@ export default function AdminCouponsPage() {
             return (
               <div
                 key={coupon.id}
-                className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3 flex flex-col justify-between"
+                className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-5 space-y-3 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-black text-indigo-400 bg-indigo-950/60 border border-indigo-800 px-3 py-1 rounded-xl text-xs">
+                    <span className="font-mono font-black text-[#DA2627] bg-[#DA2627]/10 border border-[#DA2627]/30 px-3 py-1 rounded-xl text-xs">
                       {coupon.code}
                     </span>
                     <button
                       onClick={() => handleDelete(coupon.id)}
-                      className="p-1 text-slate-500 hover:text-red-400 rounded-lg cursor-pointer"
+                      className="p-1 text-[#6B7280] hover:text-[#DA2627] rounded-lg cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <h3 className="text-sm font-bold text-white pt-2">
+                  <h3 className="text-sm font-bold text-[#191919] pt-2">
                     {discountType === "PERCENTAGE"
                       ? `${discountValue}% OFF`
                       : `₹${discountValue} FLAT OFF`}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-[#6B7280] mt-1">
                     {coupon.description || `Min order ₹${minOrder}`}
                   </p>
                 </div>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500">
+                <div className="pt-2 border-t border-[#E5E7EB] text-[11px] text-[#6B7280]">
                   Min: ₹{minOrder} • Max Discount: ₹{maxDiscount || "None"}
                 </div>
               </div>

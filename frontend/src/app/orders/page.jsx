@@ -20,8 +20,8 @@ import ProtectedRoute from "../../components/ProtectedRoute";
 
 const STATUS_COLOR_MAP = {
   PLACED: "bg-blue-50 text-blue-700 border-blue-200",
-  CONFIRMED: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  PACKING: "bg-purple-50 text-purple-700 border-purple-200",
+  CONFIRMED: "bg-[#DA2627]/10 text-[#DA2627] border-[#DA2627]/30",
+  PACKING: "bg-[#DA2627]/10 text-[#DA2627] border-[#DA2627]/30",
   READY_FOR_PICKUP: "bg-amber-50 text-amber-700 border-amber-200",
   ASSIGNED: "bg-yellow-50 text-yellow-800 border-yellow-200",
   PICKED_UP: "bg-teal-50 text-teal-700 border-teal-200",
@@ -108,7 +108,7 @@ export default function OrdersPage() {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
                       <Store className="w-5 h-5" />
                     </div>
                     <div>

@@ -237,7 +237,7 @@ export default function AuthModal({ isOpen, onClose }) {
           initial={{ scale: 0.9, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0, y: 20 }}
-          className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 z-10 overflow-hidden"
+          className="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-100 z-10"
         >
           <button
             onClick={onClose}
@@ -248,7 +248,7 @@ export default function AuthModal({ isOpen, onClose }) {
 
           {/* Brand Heading */}
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#DA2627] to-emerald-500 flex items-center justify-center text-white shadow-md">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
@@ -261,18 +261,18 @@ export default function AuthModal({ isOpen, onClose }) {
           <div className="mb-5 bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                <Sparkles className="w-3.5 h-3.5 text-[#DA2627]" />
                 Demo Credentials (Pass: Admin@123)
               </span>
-              <span className="text-[10px] text-indigo-600 font-bold">1-Click Fill</span>
+              <span className="text-[10px] text-[#DA2627] font-bold">1-Click Fill</span>
             </div>
             <div className="grid grid-cols-2 gap-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => handleQuickFill("admin@store", "Admin@123", "SuperAdmin")}
-                className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-indigo-400 hover:bg-indigo-50/40 text-left transition-all cursor-pointer shadow-2xs"
+                className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-[#DA2627]/30 hover:bg-[#DA2627]/10 text-left transition-all cursor-pointer shadow-2xs"
               >
-                <div className="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-[#DA2627]/15 text-[#DA2627] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div className="truncate">
@@ -284,9 +284,9 @@ export default function AuthModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={() => handleQuickFill("owner@store", "Admin@123", "Shop Owner")}
-                className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-purple-400 hover:bg-purple-50/40 text-left transition-all cursor-pointer shadow-2xs"
+                className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-[#DA2627]/30 hover:bg-[#DA2627]/10 text-left transition-all cursor-pointer shadow-2xs"
               >
-                <div className="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-[#DA2627]/15 text-[#DA2627] flex items-center justify-center shrink-0">
                   <Store className="w-3.5 h-3.5" />
                 </div>
                 <div className="truncate">
@@ -333,7 +333,7 @@ export default function AuthModal({ isOpen, onClose }) {
                 setOtpSent(false);
               }}
               className={`flex-1 py-2 rounded-xl transition-all ${
-                activeTab === "otp" ? "bg-white text-indigo-600 shadow-xs" : "hover:text-slate-900"
+                activeTab === "otp" ? "bg-white text-[#DA2627] shadow-xs" : "hover:text-slate-900"
               }`}
             >
               Phone OTP
@@ -341,7 +341,7 @@ export default function AuthModal({ isOpen, onClose }) {
             <button
               onClick={() => setActiveTab("password")}
               className={`flex-1 py-2 rounded-xl transition-all ${
-                activeTab === "password" ? "bg-white text-indigo-600 shadow-xs" : "hover:text-slate-900"
+                activeTab === "password" ? "bg-white text-[#DA2627] shadow-xs" : "hover:text-slate-900"
               }`}
             >
               Password Login
@@ -349,7 +349,7 @@ export default function AuthModal({ isOpen, onClose }) {
             <button
               onClick={() => setActiveTab("register")}
               className={`flex-1 py-2 rounded-xl transition-all ${
-                activeTab === "register" ? "bg-white text-indigo-600 shadow-xs" : "hover:text-slate-900"
+                activeTab === "register" ? "bg-white text-[#DA2627] shadow-xs" : "hover:text-slate-900"
               }`}
             >
               Sign Up
@@ -373,7 +373,7 @@ export default function AuthModal({ isOpen, onClose }) {
                         placeholder="Enter 10-digit mobile number"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                        className="w-full pl-14 pr-4 py-3 rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 text-sm font-semibold text-slate-900 outline-hidden"
+                        className="w-full pl-14 pr-4 py-3 rounded-2xl border border-slate-200 focus:border-[#DA2627]/30 focus:ring-4 focus:ring-[#DA2627]/10 text-sm font-semibold text-slate-900 outline-hidden"
                       />
                     </div>
                   </div>
@@ -381,7 +381,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   <button
                     type="submit"
                     disabled={loading || phone.length < 10}
-                    className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 rounded-2xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-md shadow-[#DA2627]/25 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {loading ? "Sending Code..." : "Continue with OTP"}
                   </button>
@@ -395,7 +395,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     <button
                       type="button"
                       onClick={() => setOtpSent(false)}
-                      className="text-xs text-indigo-600 font-bold hover:underline mt-1"
+                      className="text-xs text-[#DA2627] font-bold hover:underline mt-1"
                     >
                       Change Number
                     </button>
@@ -408,7 +408,7 @@ export default function AuthModal({ isOpen, onClose }) {
                       placeholder="• • • • • •"
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                      className="w-full text-center tracking-[0.5em] py-3 text-lg font-black rounded-2xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-hidden"
+                      className="w-full text-center tracking-[0.5em] py-3 text-lg font-black rounded-2xl border border-slate-200 focus:border-[#DA2627]/30 focus:ring-4 focus:ring-[#DA2627]/10 outline-hidden"
                     />
                   </div>
 
@@ -438,7 +438,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="e.g. admin@store or email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -454,7 +454,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -462,7 +462,7 @@ export default function AuthModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 py-3 rounded-2xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? "Signing in..." : "Sign In"}
               </button>
@@ -483,7 +483,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="Enter your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="10-digit mobile number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -516,7 +516,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -532,7 +532,7 @@ export default function AuthModal({ isOpen, onClose }) {
                     placeholder="At least 6 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-indigo-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-900 outline-hidden focus:border-[#DA2627]/30"
                   />
                 </div>
               </div>
@@ -540,7 +540,7 @@ export default function AuthModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 py-3 rounded-2xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? "Creating Account..." : "Create Account"}
               </button>
@@ -710,11 +710,11 @@ export default function AuthModal({ isOpen, onClose }) {
 
           <div className="mt-5 text-center text-xs text-slate-400">
             By continuing, you agree to Ruchi Store's{" "}
-            <a href="/terms-and-conditions" className="text-indigo-600 hover:underline">
+            <a href="/terms-and-conditions" className="text-[#DA2627] hover:underline">
               Terms of Service
             </a>{" "}
             &amp;{" "}
-            <a href="/privacy-policy" className="text-indigo-600 hover:underline">
+            <a href="/privacy-policy" className="text-[#DA2627] hover:underline">
               Privacy Policy
             </a>.
           </div>

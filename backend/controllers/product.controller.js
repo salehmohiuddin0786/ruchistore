@@ -82,7 +82,6 @@ const getProducts = asyncHandler(async (req, res) => {
       "rating",
       "is_featured",
       "is_bestseller",
-      "total_sold",
       "is_available",
     ],
     include: [
@@ -95,7 +94,7 @@ const getProducts = asyncHandler(async (req, res) => {
       {
         model: Category,
         as: "category",
-        attributes: ["id", "name", "slug", "icon"],
+        attributes: ["id", "name", "slug", "icon", "image"],
       },
     ],
     limit,

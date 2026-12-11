@@ -65,17 +65,25 @@ const handleWebhook = asyncHandler(async (req, res) => {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
   const signature = req.headers["x-razorpay-signature"];
 
-  // If secret configured, verify webhook signature
-  if (webhookSecret && signature) {
-    const crypto = require("crypto");
-    const expected = crypto
-      .createHmac("sha256", webhookSecret)
-      .update(JSON.stringify(req.body))
-      .digest("hex");
+  if (!webhookSecret || webhookSecret.includes("placeholder")) {
+    return res.status(503).json({ success: false, message: "Webhook verification is not configured" });
+  }
 
-    if (expected !== signature) {
-      return res.status(400).json({ success: false, message: "Invalid webhook signature" });
-    }
+  if (!signature || typeof signature !== "string") {
+    return res.status(400).json({ success: false, message: "Missing webhook signature" });
+  }
+
+  const crypto = require("crypto");
+  const rawPayload = req.rawBody ? req.rawBody : Buffer.from(JSON.stringify(req.body || {}));
+  const expected = crypto
+    .createHmac("sha256", webhookSecret)
+    .update(rawPayload)
+    .digest("hex");
+
+  const expectedBuf = Buffer.from(expected, "utf8");
+  const sigBuf = Buffer.from(signature, "utf8");
+  if (expectedBuf.length !== sigBuf.length || !crypto.timingSafeEqual(expectedBuf, sigBuf)) {
+    return res.status(400).json({ success: false, message: "Invalid webhook signature" });
   }
 
   const event = req.body.event;

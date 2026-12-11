@@ -28,9 +28,21 @@ module.exports = (sequelize) => {
         allowNull: true,
       },
       role: {
-        type: DataTypes.ENUM("CUSTOMER", "SHOP_OWNER", "DELIVERY_PARTNER", "ADMIN"),
+        type: DataTypes.ENUM(
+          "CUSTOMER",
+          "SHOP_OWNER",
+          "DELIVERY_PARTNER",
+          "WAREHOUSE_STAFF",
+          "WAREHOUSE_MANAGER",
+          "FINANCE_ADMIN",
+          "ADMIN"
+        ),
         defaultValue: "CUSTOMER",
         allowNull: false,
+      },
+      soft_deleted_at: {
+        type: DataTypes.DATE,
+        allowNull: true,
       },
       profile_image: {
         type: DataTypes.STRING,

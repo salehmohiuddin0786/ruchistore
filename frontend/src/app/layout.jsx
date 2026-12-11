@@ -73,6 +73,11 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [{ url: "/ruchi-icon.svg", type: "image/svg+xml" }],
+    shortcut: "/ruchi-icon.svg",
+    apple: "/ruchi-icon.svg",
+  },
 };
 
 // Organization & WebSite JSON-LD Schema

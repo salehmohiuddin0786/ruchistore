@@ -14,9 +14,11 @@ import {
   Heart,
 } from "lucide-react";
 
+import RuchiLogo from "./RuchiLogo";
+
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-24 md:pb-12 border-t border-slate-800">
+    <footer className="bg-[#191919] text-slate-300 pt-16 pb-24 md:pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Value Propositions */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-slate-800">
@@ -31,7 +33,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0 border border-[#DA2627]/30">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -65,13 +67,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 py-12 border-b border-slate-800">
           {/* Brand & Summary */}
           <div className="col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2 group inline-block">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center text-white shadow-md">
-                <ShoppingBag className="w-5 h-5" />
-              </div>
-              <span className="text-2xl font-black tracking-tight text-white">
-                RUCHI<span className="text-emerald-400">STORE</span>
-              </span>
+            <Link href="/" className="inline-block">
+              <RuchiLogo size="lg" dark subtitle="Quick Commerce & B2B Supply" />
             </Link>
             <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
               Ruchi Store is your neighborhood quick-commerce platform delivering groceries, fresh fruits, vegetables, dairy, snacks, and daily household essentials straight from local stores to your doorstep in minutes.
@@ -82,7 +79,7 @@ export default function Footer() {
                 Unit No 203, 2nd Floor Suite No.806, SBR CV Towers, Madhapur, Hyderabad – TG
               </span>
               <span className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-[#DA2627] shrink-0" />
                 <a href="mailto:support@digitalcrowdtech.in" className="hover:underline">support@digitalcrowdtech.in</a>
               </span>
               <span className="flex items-center gap-2">

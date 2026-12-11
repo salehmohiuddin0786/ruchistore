@@ -55,7 +55,7 @@ function ShopCard({ shop }) {
         {/* Content */}
         <div className="p-5">
           <div className="flex items-start justify-between gap-2 mb-1.5">
-            <h3 className="text-base font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
+            <h3 className="text-base font-black text-slate-900 group-hover:text-[#DA2627] transition-colors">
               {shop.name}
             </h3>
             <div className="flex items-center gap-1 bg-emerald-50 text-emerald-800 text-xs font-black px-2 py-0.5 rounded-lg shrink-0">

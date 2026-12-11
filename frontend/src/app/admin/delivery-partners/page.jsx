@@ -92,8 +92,8 @@ export default function AdminDeliveryPartnersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Delivery Fleet</h1>
-          <p className="text-xs text-slate-400">Manage on-demand delivery partners and monitor live rider availability</p>
+          <h1 className="text-2xl font-black text-[#191919] tracking-tight">Delivery Fleet</h1>
+          <p className="text-xs text-[#6B7280]">Manage on-demand delivery partners and monitor live rider availability</p>
         </div>
         <button
           onClick={() => setIsAddOpen(true)}
@@ -105,18 +105,18 @@ export default function AdminDeliveryPartnersPage() {
 
       {/* Add Rider Modal */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 bg-[#191919]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-emerald-600/20 text-[#16A34A] flex items-center justify-center font-bold">
                   <Bike className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-black text-white">Add Delivery Partner</h3>
+                <h3 className="text-base font-black text-[#191919]">Add Delivery Partner</h3>
               </div>
               <button
                 onClick={() => setIsAddOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[#6B7280] hover:text-[#191919]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -124,58 +124,58 @@ export default function AdminDeliveryPartnersPage() {
 
             <form onSubmit={handleCreatePartner} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-bold mb-1">Rider Full Name *</label>
+                <label className="block text-[#191919] font-bold mb-1">Rider Full Name *</label>
                 <input
                   type="text"
                   value={addForm.name}
                   onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
                   placeholder="e.g. Ramesh Kumar"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Mobile (10 digits) *</label>
+                  <label className="block text-[#191919] font-bold mb-1">Mobile (10 digits) *</label>
                   <input
                     type="tel"
                     maxLength={10}
                     value={addForm.phone}
                     onChange={(e) => setAddForm({ ...addForm, phone: e.target.value.replace(/\D/g, "") })}
                     placeholder="9876543210"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Email (Optional)</label>
+                  <label className="block text-[#191919] font-bold mb-1">Email (Optional)</label>
                   <input
                     type="email"
                     value={addForm.email}
                     onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
                     placeholder="rider@store.com"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Login Password</label>
+                  <label className="block text-[#191919] font-bold mb-1">Login Password</label>
                   <input
                     type="password"
                     value={addForm.password}
                     onChange={(e) => setAddForm({ ...addForm, password: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Vehicle Type</label>
+                  <label className="block text-[#191919] font-bold mb-1">Vehicle Type</label>
                   <select
                     value={addForm.vehicleType}
                     onChange={(e) => setAddForm({ ...addForm, vehicleType: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   >
                     <option value="BIKE">Motorcycle / Bike</option>
                     <option value="SCOOTER">Scooter / Scooty</option>
@@ -187,23 +187,23 @@ export default function AdminDeliveryPartnersPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Vehicle Registration No.</label>
+                  <label className="block text-[#191919] font-bold mb-1">Vehicle Registration No.</label>
                   <input
                     type="text"
                     value={addForm.vehicleNumber}
                     onChange={(e) => setAddForm({ ...addForm, vehicleNumber: e.target.value })}
                     placeholder="TS-09-XX-0000"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Driving License No.</label>
+                  <label className="block text-[#191919] font-bold mb-1">Driving License No.</label>
                   <input
                     type="text"
                     value={addForm.licenseNumber}
                     onChange={(e) => setAddForm({ ...addForm, licenseNumber: e.target.value })}
                     placeholder="DL-0420110012345"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white outline-hidden focus:border-emerald-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] outline-hidden focus:border-emerald-400"
                   />
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function AdminDeliveryPartnersPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold hover:bg-slate-700"
+                  className="px-4 py-2 rounded-xl bg-[#F8F8F8] text-[#191919] font-bold hover:bg-slate-700"
                 >
                   Cancel
                 </button>
@@ -232,11 +232,11 @@ export default function AdminDeliveryPartnersPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-48 rounded-3xl bg-slate-900 border border-slate-800 animate-pulse" />
+            <div key={i} className="h-48 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] animate-pulse" />
           ))}
         </div>
       ) : partners.length === 0 ? (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-400">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-12 text-center text-[#6B7280]">
           <Bike className="w-12 h-12 text-slate-600 mx-auto mb-2" />
           <p className="text-sm font-bold">No delivery partners registered yet</p>
         </div>
@@ -251,16 +251,16 @@ export default function AdminDeliveryPartnersPage() {
             return (
               <div
                 key={partner.id}
-                className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 flex flex-col justify-between"
+                className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-5 space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-slate-500">Rider #{partner.id}</span>
+                    <span className="text-xs font-mono font-bold text-[#6B7280]">Rider #{partner.id}</span>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                         isOnline
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                          : "bg-slate-800 text-slate-400 border border-slate-700"
+                          ? "bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/25"
+                          : "bg-[#F8F8F8] text-[#6B7280] border border-[#E5E7EB]"
                       }`}
                     >
                       {isOnline ? "● Online" : "Offline"}
@@ -268,23 +268,23 @@ export default function AdminDeliveryPartnersPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-base font-black text-white">{partner.user?.name || "Rider"}</h3>
-                    <p className="text-xs text-slate-400">{partner.user?.phone || "+91 98765 43210"}</p>
-                    <p className="text-xs text-slate-400 mt-1 font-mono uppercase">
+                    <h3 className="text-base font-black text-[#191919]">{partner.user?.name || "Rider"}</h3>
+                    <p className="text-xs text-[#6B7280]">{partner.user?.phone || "+91 98765 43210"}</p>
+                    <p className="text-xs text-[#6B7280] mt-1 font-mono uppercase">
                       Vehicle: {vehicle}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
-                    <span className="flex items-center gap-1 text-amber-400 font-bold">
+                  <div className="flex items-center gap-3 text-xs text-[#6B7280]">
+                    <span className="flex items-center gap-1 text-[#B45309] font-bold">
                       <Star className="w-3.5 h-3.5 fill-amber-400" /> {partner.rating || "4.9"}
                     </span>
                     <span>Completed: {completedCount} trips</span>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <span className={`text-xs font-bold ${isApproved ? "text-emerald-400" : "text-amber-400"}`}>
+                <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between">
+                  <span className={`text-xs font-bold ${isApproved ? "text-[#16A34A]" : "text-[#B45309]"}`}>
                     {isApproved ? "✓ Verified Rider" : "Pending Verification"}
                   </span>
 
@@ -292,7 +292,7 @@ export default function AdminDeliveryPartnersPage() {
                     onClick={() => handleToggleApproval(partner.id, isApproved)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       isApproved
-                        ? "bg-red-950/60 hover:bg-red-900 text-red-400 border border-red-800"
+                        ? "bg-[#DA2627]/10 hover:bg-[#DA2627]/20 text-[#DA2627] border border-[#DA2627]/25"
                         : "bg-emerald-600 hover:bg-emerald-500 text-white"
                     }`}
                   >

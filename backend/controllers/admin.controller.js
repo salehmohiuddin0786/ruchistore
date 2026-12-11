@@ -22,6 +22,7 @@ const { AppError, asyncHandler } = require("../middleware/error.middleware");
 const { sequelize } = require("../config/db");
 const { emitOrderEvent } = require("../sockets/socketHandler");
 const { ORDER_STATUSES } = require("../services/orderStateMachine");
+const { createRazorpayRefund, isRazorpayConfigured } = require("../services/razorpayService");
 const { formatOrder } = require("./order.controller");
 
 // Admin Dashboard KPI Stats
@@ -473,35 +474,103 @@ const deleteBanner = asyncHandler(async (req, res) => {
 // Refund Handling
 const processRefund = asyncHandler(async (req, res) => {
   const { orderId, amount, reason } = req.body;
+  if (!orderId) {
+    throw new AppError("Order ID is required", 400, "MISSING_ORDER_ID");
+  }
 
-  const order = await Order.findByPk(orderId, {
-    include: [{ model: Payment, as: "payment" }],
-  });
+  const transaction = await sequelize.transaction();
+  let refund;
+  let refundAmount;
+  let updatedOrder;
 
-  if (!order) throw new AppError("Order not found", 404, "ORDER_NOT_FOUND");
+  try {
+    const order = await Order.findByPk(orderId, {
+      include: [{ model: Payment, as: "payment" }],
+      transaction,
+      lock: transaction.LOCK.UPDATE,
+    });
 
-  const refundAmount = amount ? parseFloat(amount) : parseFloat(order.total_amount);
+    if (!order) throw new AppError("Order not found", 404, "ORDER_NOT_FOUND");
+    if (order.payment_status !== "PAID") {
+      throw new AppError("Only paid orders can be refunded", 400, "ORDER_NOT_PAID");
+    }
 
-  const refund = await Refund.create({
-    payment_id: order.payment?.id || null,
-    order_id: order.id,
-    amount: refundAmount,
-    reason: reason || "Processed by admin",
-    status: "PROCESSED",
-    processed_by_id: req.user.id,
-  });
+    const totalOrderAmount = Math.round(parseFloat(order.total_amount) * 100) / 100;
+    const previouslyRefunded =
+      (await Refund.sum("amount", {
+        where: { order_id: order.id, status: "PROCESSED" },
+        transaction,
+      })) || 0;
+    const remainingRefundable = Math.round((totalOrderAmount - parseFloat(previouslyRefunded)) * 100) / 100;
 
-  await order.update({ order_status: ORDER_STATUSES.REFUNDED, payment_status: "REFUNDED" });
+    if (remainingRefundable <= 0) {
+      throw new AppError("Order has already been fully refunded", 400, "ALREADY_REFUNDED");
+    }
 
-  await OrderStatusHistory.create({
-    order_id: order.id,
-    status: ORDER_STATUSES.REFUNDED,
-    changed_by_id: req.user.id,
-    role: "ADMIN",
-    note: `Refund of ₹${refundAmount} issued. Reason: ${reason || "N/A"}`,
-  });
+    refundAmount = amount !== undefined && amount !== null && amount !== "" ? parseFloat(amount) : remainingRefundable;
+    if (isNaN(refundAmount) || refundAmount <= 0 || refundAmount > remainingRefundable) {
+      throw new AppError(
+        `Invalid refund amount. Maximum refundable is ₹${remainingRefundable.toFixed(2)}`,
+        400,
+        "INVALID_REFUND_AMOUNT"
+      );
+    }
+    refundAmount = Math.round(refundAmount * 100) / 100;
 
-  emitOrderEvent("order:refunded", order);
+    let gatewayRefundId = null;
+    if (order.payment?.payment_method === "RAZORPAY" && order.payment?.gateway_payment_id) {
+      if (!isRazorpayConfigured) {
+        throw new AppError("Razorpay gateway is not configured to process live refunds", 503, "GATEWAY_NOT_CONFIGURED");
+      }
+      const gatewayRefund = await createRazorpayRefund(
+        order.payment.gateway_payment_id,
+        Math.round(refundAmount * 100),
+        { order_id: String(order.id), reason: reason || "Processed by admin" }
+      );
+      gatewayRefundId = gatewayRefund?.id || null;
+    }
+
+    refund = await Refund.create(
+      {
+        payment_id: order.payment?.id || null,
+        order_id: order.id,
+        amount: refundAmount,
+        reason: reason || "Processed by admin",
+        gateway_refund_id: gatewayRefundId,
+        status: "PROCESSED",
+        processed_by_id: req.user.id,
+      },
+      { transaction }
+    );
+
+    const isFullRefund = refundAmount >= remainingRefundable;
+    await order.update(
+      {
+        order_status: isFullRefund ? ORDER_STATUSES.REFUNDED : order.order_status,
+        payment_status: isFullRefund ? "REFUNDED" : order.payment_status,
+      },
+      { transaction }
+    );
+
+    await OrderStatusHistory.create(
+      {
+        order_id: order.id,
+        status: isFullRefund ? ORDER_STATUSES.REFUNDED : order.order_status,
+        changed_by_id: req.user.id,
+        role: "ADMIN",
+        note: `Refund of ₹${refundAmount} issued${gatewayRefundId ? ` (${gatewayRefundId})` : ""}. Reason: ${reason || "N/A"}`,
+      },
+      { transaction }
+    );
+
+    await transaction.commit();
+    updatedOrder = order;
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
+  }
+
+  emitOrderEvent("order:refunded", updatedOrder);
 
   res.json({
     success: true,
@@ -515,8 +584,8 @@ const getOrders = asyncHandler(async (req, res) => {
   const { limit = 20, page = 1, status } = req.query;
   const whereClause = {};
   if (status) whereClause.order_status = status;
-  const parsedLimit = parseInt(limit, 10);
-  const parsedPage = parseInt(page, 10);
+  const parsedLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
+  const parsedPage = Math.max(1, parseInt(page, 10) || 1);
   const offset = (parsedPage - 1) * parsedLimit;
 
   const { count, rows: orders } = await Order.findAndCountAll({

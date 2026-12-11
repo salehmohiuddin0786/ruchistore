@@ -20,14 +20,13 @@ import apiClient from "../../api/apiClient";
 import socket from "../../lib/socket";
 import { useToast } from "../../context/ToastContext";
 import PendingApprovalCard from "../../components/PendingApprovalCard";
+import RuchiLogo from "../../components/RuchiLogo";
 
 export default function DeliveryLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
+  const isLoginRoute = pathname === "/delivery/login";
 
-  if (pathname === "/delivery/login") {
-    return <>{children}</>;
-  }
   const { user, isAuthenticated, isDeliveryPartner, loading, login, logout } = useAuth();
   const { showToast } = useToast();
 
@@ -36,8 +35,8 @@ export default function DeliveryLayout({ children }) {
   const [incomingOffer, setIncomingOffer] = useState(null);
   const [countdown, setCountdown] = useState(30);
 
-  const [deliveryEmail, setDeliveryEmail] = useState("delivery@store");
-  const [deliveryPassword, setDeliveryPassword] = useState("Admin@123");
+  const [deliveryEmail, setDeliveryEmail] = useState("");
+  const [deliveryPassword, setDeliveryPassword] = useState("");
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState("");
 
@@ -55,10 +54,10 @@ export default function DeliveryLayout({ children }) {
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (!isLoginRoute && isAuthenticated) {
       loadDeliveryProfile();
     }
-  }, [isAuthenticated]);
+  }, [isLoginRoute, isAuthenticated]);
 
   useEffect(() => {
     if (!loading && (!isAuthenticated || !isDeliveryPartner) && pathname !== "/delivery/login") {
@@ -166,10 +165,15 @@ export default function DeliveryLayout({ children }) {
 
   const navLinks = [
     { href: "/delivery/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/delivery/orders", label: "Deliveries", icon: Package },
+    { href: "/delivery/orders", label: "Customer Deliveries", icon: Package },
+    { href: "/delivery/transfers", label: "Warehouse Transfers", icon: Bike },
     { href: "/delivery/earnings", label: "Earnings", icon: IndianRupee },
     { href: "/delivery/profile", label: "Rider Profile", icon: User },
   ];
+
+  if (isLoginRoute) {
+    return <>{children}</>;
+  }
 
   if (
     !loading &&
@@ -192,24 +196,24 @@ export default function DeliveryLayout({ children }) {
   }
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center justify-center space-y-3">
-        <Bike className="w-10 h-10 text-emerald-500 animate-bounce" />
-        <p className="text-xs text-slate-400 font-bold">Verifying rider fleet credentials & active permissions...</p>
+      <div className="min-h-screen bg-[#F8F8F8] text-[#191919] flex flex-col items-center justify-center space-y-3">
+        <Bike className="w-10 h-10 text-[#DA2627] animate-bounce" />
+        <p className="text-xs text-[#6B7280] font-bold">Verifying rider fleet credentials & active permissions...</p>
       </div>
     );
   }
 
   if (!isAuthenticated || !isDeliveryPartner) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center justify-center p-4 space-y-4 text-center">
-        <Bike className="w-12 h-12 text-emerald-500 animate-pulse" />
-        <h2 className="text-xl font-black text-white">Rider Authentication Required</h2>
-        <p className="text-xs text-slate-400 max-w-sm">
+      <div className="min-h-screen bg-[#F8F8F8] text-[#191919] flex flex-col items-center justify-center p-4 space-y-4 text-center">
+        <Bike className="w-12 h-12 text-[#DA2627] animate-pulse" />
+        <h2 className="text-xl font-black text-[#191919]">Rider Authentication Required</h2>
+        <p className="text-xs text-[#6B7280] max-w-sm">
           You need an approved Delivery Partner account to access the rider console. Redirecting to login...
         </p>
         <Link
           href="/delivery/login"
-          className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/30 transition-all"
+          className="px-6 py-3 rounded-xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-black text-xs shadow-lg shadow-[#DA2627]/25 transition-all"
         >
           Go to Delivery Login
         </Link>
@@ -219,45 +223,37 @@ export default function DeliveryLayout({ children }) {
 
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="delivery-portal min-h-screen bg-[#F8F8F8] text-[#191919] flex flex-col">
       {/* Top Delivery Header */}
-      <header className="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="text-slate-400 hover:text-white transition-colors">
+      <header className="bg-[#191919] text-white sticky top-0 z-40 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link href="/" className="text-white/60 hover:text-white transition-colors shrink-0">
               <ArrowLeft className="w-5 h-5" />
             </Link>
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black">
-                <Bike className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-black text-sm tracking-tight block">RUCHI STORE</span>
-                <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
-                  Delivery Partner App
-                </span>
-              </div>
-            </div>
+            <RuchiLogo size="sm" dark subtitle="Delivery Partner" />
           </div>
 
           {/* Online / Offline Toggle Button & Sign Out */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
+              type="button"
               onClick={toggleOnline}
-              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                 isOnline
-                  ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
-                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:text-white"
+                  ? "bg-[#16A34A] text-white shadow-md shadow-[#16A34A]/20"
+                  : "bg-white/10 text-white/70 border border-white/15 hover:text-white"
               }`}
             >
-              <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? "bg-slate-950 animate-ping" : "bg-red-500"}`} />
+              <span className={`w-2 h-2 rounded-full ${isOnline ? "bg-white animate-ping" : "bg-[#DA2627]"}`} />
               {isOnline ? "Online" : "Offline"}
             </button>
 
             <button
+              type="button"
               onClick={logout}
               title="Sign Out"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-400 text-slate-400 text-xs font-bold transition-colors cursor-pointer border border-slate-700/60"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-[#DA2627] text-white/80 hover:text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -266,7 +262,7 @@ export default function DeliveryLayout({ children }) {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto border-t border-slate-800 py-1.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-white/10 py-2">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -275,10 +271,10 @@ export default function DeliveryLayout({ children }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-colors ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-colors ${
                   isActive
-                    ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[#DA2627] text-white"
+                    : "text-white/70 hover:text-white hover:bg-white/10"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -290,52 +286,76 @@ export default function DeliveryLayout({ children }) {
       </header>
 
       {/* Main Delivery Partner Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
+      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 flex flex-col justify-between">
         <div>{children}</div>
 
         {/* Delivery Partner Portal Footer */}
-        <footer className="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© 2026 DigitalCrowdTech. All rights reserved.</p>
+        <footer className="mt-12 pt-6 border-t border-[#E5E7EB] text-xs text-[#6B7280] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p>© 2026 Ruchi Store. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
             <span>Rider Desk: support@digitalcrowdtech.in | +91 9985960692</span>
-            <a href="https://digitalcrowdtech.in/#" target="_blank" rel="noreferrer" className="text-emerald-600 font-bold hover:underline">
+            <a href="https://digitalcrowdtech.in/#" target="_blank" rel="noreferrer" className="text-[#DA2627] font-bold hover:underline">
               @digitalcrowdtech
             </a>
           </div>
         </footer>
       </main>
 
+      {/* Mobile-First Bottom Navigation */}
+      <nav
+        aria-label="Rider mobile navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#E5E7EB] shadow-lg px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around"
+      >
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
+          const shortLabel = link.label.split(" ")[0];
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 px-2 rounded-xl transition-colors ${
+                isActive ? "text-[#DC2626] font-bold" : "text-[#6B7280] hover:text-[#191919]"
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
+              <span className="text-[10px] mt-0.5">{shortLabel}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
       {/* 30-Second Incoming Delivery Modal */}
       {incomingOffer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border-4 border-emerald-500 space-y-5 animate-bounce-short">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191919]/80 backdrop-blur-xs">
+          <div className="bg-[#FFFFFF] rounded-3xl p-5 sm:p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border-4 border-[#16A34A] space-y-5">
             {/* Header with 30s Countdown */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2 text-emerald-600 font-black">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+              <div className="flex items-center gap-2 text-[#16A34A] font-black">
                 <Bike className="w-6 h-6 animate-pulse" />
-                <span className="text-base uppercase tracking-wider">NEW DELIVERY REQUEST</span>
+                <span className="text-sm sm:text-base uppercase tracking-wider">NEW DELIVERY REQUEST</span>
               </div>
-              <div className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 font-black text-sm flex items-center justify-center border-2 border-emerald-500">
+              <div className="w-9 h-9 rounded-full bg-[#16A34A]/10 text-[#16A34A] font-black text-sm flex items-center justify-center border-2 border-[#16A34A] shrink-0">
                 {countdown}s
               </div>
             </div>
 
             {/* Offer details */}
-            <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
-              <div className="flex justify-between items-center text-slate-800 font-bold">
+            <div className="space-y-3 bg-[#F8F8F8] p-4 rounded-2xl border border-[#E5E7EB] text-xs">
+              <div className="flex justify-between items-center text-[#191919] font-bold">
                 <span>Estimated Partner Earnings:</span>
-                <span className="text-xl font-black text-emerald-600">
+                <span className="text-xl font-black text-[#16A34A]">
                   ₹{incomingOffer.estimatedEarnings || 45}
                 </span>
               </div>
-              <div className="pt-2 border-t border-slate-200 space-y-1.5">
-                <p className="text-slate-600">
-                  <strong className="text-slate-900">Pickup:</strong> {incomingOffer.shopName || "Ruchi Mart"}
+              <div className="pt-2 border-t border-[#E5E7EB] space-y-1.5">
+                <p className="text-[#6B7280]">
+                  <strong className="text-[#191919]">Pickup:</strong> {incomingOffer.shopName || "Ruchi Mart"}
                 </p>
-                <p className="text-slate-600">
-                  <strong className="text-slate-900">Drop:</strong> {incomingOffer.customerAddress || "Madhapur, Hyderabad"}
+                <p className="text-[#6B7280]">
+                  <strong className="text-[#191919]">Drop:</strong> {incomingOffer.customerAddress || "Madhapur, Hyderabad"}
                 </p>
-                <p className="text-slate-500">
+                <p className="text-[#6B7280]">
                   Approx Distance: {incomingOffer.distanceKm || "2.1"} km • 10-15 Min SLA
                 </p>
               </div>
@@ -344,14 +364,16 @@ export default function DeliveryLayout({ children }) {
             {/* Accept / Reject Buttons */}
             <div className="grid grid-cols-2 gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => handleRejectOffer(incomingOffer.assignmentId || incomingOffer.id)}
-                className="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                className="py-3 rounded-2xl bg-[#F8F8F8] hover:bg-[#E5E7EB] text-[#191919] font-bold text-xs transition-colors cursor-pointer"
               >
                 Decline
               </button>
               <button
+                type="button"
                 onClick={() => handleAcceptOffer(incomingOffer.assignmentId || incomingOffer.id)}
-                className="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg shadow-emerald-600/30 transition-colors cursor-pointer"
+                className="py-3 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-black text-xs shadow-lg shadow-[#16A34A]/25 transition-colors cursor-pointer"
               >
                 Accept Order ({countdown}s)
               </button>

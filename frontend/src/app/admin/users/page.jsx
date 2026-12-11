@@ -42,8 +42,8 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Users & Accounts</h1>
-          <p className="text-xs text-slate-400">All registered customers, shop owners, and delivery fleet</p>
+          <h1 className="text-2xl font-black text-[#191919] tracking-tight">Users & Accounts</h1>
+          <p className="text-xs text-[#6B7280]">All registered customers, shop owners, and delivery fleet</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -52,13 +52,13 @@ export default function AdminUsersPage() {
             placeholder="Search name, phone, email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white outline-hidden focus:border-indigo-500"
+            className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-xs text-[#191919] outline-hidden focus:border-[#DA2627]/30"
           />
 
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white outline-hidden"
+            className="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-xs text-[#191919] outline-hidden"
           >
             <option value="ALL">All Roles</option>
             <option value="CUSTOMER">CUSTOMER</option>
@@ -69,22 +69,22 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-4">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-12 bg-slate-800/60 rounded-xl animate-pulse" />
+              <div key={i} className="h-12 bg-[#F8F8F8] rounded-xl animate-pulse" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 p-8 space-y-2 text-slate-400">
+          <div className="text-center py-20 p-8 space-y-2 text-[#6B7280]">
             <Users className="w-12 h-12 text-slate-600 mx-auto" />
             <p className="text-sm font-bold">No users match filter</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 uppercase tracking-wider font-bold">
+            <table className="w-full text-left text-xs text-[#191919]">
+              <thead className="bg-[#F8F8F8] text-[#6B7280] uppercase tracking-wider font-bold">
                 <tr>
                   <th className="py-3.5 px-4">User</th>
                   <th className="py-3.5 px-4">Phone</th>
@@ -93,32 +93,32 @@ export default function AdminUsersPage() {
                   <th className="py-3.5 px-4">Registered Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB]">
                 {filtered.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="py-3 px-4 font-bold text-white">
+                  <tr key={u.id} className="hover:bg-[#F8F8F8] transition-colors">
+                    <td className="py-3 px-4 font-bold text-[#191919]">
                       {u.name}
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-400">
+                    <td className="py-3 px-4 font-mono text-[#6B7280]">
                       {u.phone || "—"}
                     </td>
-                    <td className="py-3 px-4 text-slate-400">
+                    <td className="py-3 px-4 text-[#6B7280]">
                       {u.email || "—"}
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                         u.role === "ADMIN"
-                          ? "bg-red-950 text-red-400 border border-red-800"
+                          ? "bg-[#DA2627]/10 text-[#DA2627] border border-[#DA2627]/25"
                           : u.role === "SHOP_OWNER"
-                          ? "bg-purple-950 text-purple-400 border border-purple-800"
+                          ? "bg-[#DA2627]/10 text-[#DA2627] border border-[#DA2627]/30"
                           : u.role === "DELIVERY_PARTNER"
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                          : "bg-indigo-950 text-indigo-400 border border-indigo-800"
+                          ? "bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/25"
+                          : "bg-[#DA2627]/10 text-[#DA2627] border border-[#DA2627]/30"
                       }`}>
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-500">
+                    <td className="py-3 px-4 text-[#6B7280]">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
                   </tr>

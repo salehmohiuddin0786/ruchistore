@@ -155,7 +155,7 @@ export default function DeliveryOrdersPage() {
                       className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
                         isCompleted
                           ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                          : "bg-indigo-100 text-indigo-800 border border-indigo-200 animate-pulse"
+                          : "bg-[#DA2627]/15 text-[#DA2627] border border-[#DA2627]/30 animate-pulse"
                       }`}
                     >
                       {String(currentStatus).replace(/_/g, " ")}
@@ -172,7 +172,7 @@ export default function DeliveryOrdersPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-                      <Store className="w-3 h-3 text-indigo-600" /> Store Pickup
+                      <Store className="w-3 h-3 text-[#DA2627]" /> Store Pickup
                     </span>
                     <p className="font-bold text-slate-900">{order.shop?.name || "Partner Supermarket"}</p>
                     <p className="text-slate-500 text-[11px] truncate">{order.shop?.address || "Store address"}</p>
@@ -193,7 +193,7 @@ export default function DeliveryOrdersPage() {
                 <div className="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                     <span className="flex items-center gap-1.5 text-slate-900">
-                      <Package className="w-3.5 h-3.5 text-indigo-600" />
+                      <Package className="w-3.5 h-3.5 text-[#DA2627]" />
                       Items in Order ({order.items?.length || 0})
                     </span>
                     <span className="text-[11px] text-slate-500 font-normal">
@@ -208,7 +208,7 @@ export default function DeliveryOrdersPage() {
                           key={item.id || idx}
                           className="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-xl text-xs font-medium text-slate-800 shadow-2xs"
                         >
-                          <span className="font-black text-indigo-600">{item.quantity}x</span>
+                          <span className="font-black text-[#DA2627]">{item.quantity}x</span>
                           <span className="truncate max-w-[160px] font-semibold">{item.name || item.product?.name || "Grocery Item"}</span>
                         </span>
                       ))

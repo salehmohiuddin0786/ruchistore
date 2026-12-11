@@ -16,7 +16,10 @@ const protect = async (req, res, next) => {
       return next(new AppError("Authentication required. Please log in.", 401, "UNAUTHORIZED"));
     }
 
-    const secret = process.env.JWT_SECRET || "ruchistore_super_secret_jwt_key_2026_xyz";
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      return next(new AppError("Server authentication configuration error.", 500, "AUTH_CONFIG_ERROR"));
+    }
     const decoded = jwt.verify(token, secret);
 
     const user = await User.findByPk(decoded.id);
@@ -29,6 +32,12 @@ const protect = async (req, res, next) => {
     }
 
     req.user = user;
+    req.isDemo = Boolean(decoded.isDemo);
+
+    if (req.isDemo && req.method === "DELETE") {
+      return next(new AppError("Demo accounts are restricted from deleting records.", 403, "DEMO_DELETE_FORBIDDEN"));
+    }
+
     next();
   } catch (error) {
     next(error);
@@ -44,9 +53,8 @@ const optionalAuth = async (req, res, next) => {
       token = req.cookies.token;
     }
 
-    if (token) {
-      const secret = process.env.JWT_SECRET || "ruchistore_super_secret_jwt_key_2026_xyz";
-      const decoded = jwt.verify(token, secret);
+    if (token && process.env.JWT_SECRET) {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
       const user = await User.findByPk(decoded.id);
       if (user && !user.is_blocked) {
         req.user = user;

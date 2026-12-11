@@ -38,11 +38,11 @@ export default function PendingApprovalCard({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-slate-100 flex items-center justify-center p-4 sm:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-[#191919] text-slate-100 flex items-center justify-center p-4 sm:p-6">
       <div className="max-w-xl w-full bg-slate-800/90 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
         {/* Glow Accent */}
         <div className="absolute -top-24 -right-24 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-[#DA2627]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header Icon + Pill */}
         <div className="text-center space-y-3">
@@ -87,7 +87,7 @@ export default function PendingApprovalCard({
         {/* Progress Tracker */}
         <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 sm:p-5 space-y-4">
           <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" /> Verification Progress
+            <Sparkles className="w-3.5 h-3.5 text-[#DA2627]" /> Verification Progress
           </h4>
 
           <div className="space-y-3 text-xs">
@@ -127,14 +127,14 @@ export default function PendingApprovalCard({
         </div>
 
         {/* Support Help */}
-        <div className="bg-purple-950/30 border border-purple-800/30 rounded-2xl p-4 text-xs space-y-2">
-          <p className="font-bold text-purple-300">Need urgent approval or have questions?</p>
+        <div className="bg-[#DA2627]/10 border border-[#DA2627]/30 rounded-2xl p-4 text-xs space-y-2">
+          <p className="font-bold text-[#DA2627]">Need urgent approval or have questions?</p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-slate-300">
             <span className="flex items-center gap-1.5 font-medium">
-              <Phone className="w-3.5 h-3.5 text-purple-400" /> +91 9985960692
+              <Phone className="w-3.5 h-3.5 text-[#DA2627]" /> +91 9985960692
             </span>
             <span className="flex items-center gap-1.5 font-medium">
-              <Mail className="w-3.5 h-3.5 text-purple-400" /> support@digitalcrowdtech.in
+              <Mail className="w-3.5 h-3.5 text-[#DA2627]" /> support@digitalcrowdtech.in
             </span>
           </div>
         </div>

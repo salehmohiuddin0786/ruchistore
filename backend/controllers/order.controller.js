@@ -16,7 +16,7 @@ const {
 } = require("../models");
 const { AppError, asyncHandler } = require("../middleware/error.middleware");
 const { calculateOrderPricing } = require("../services/pricingService");
-const { reserveInventory, releaseInventory } = require("../services/inventoryService");
+const { reserveInventory, releaseInventory, allocateBalancesForOrderItem } = require("../services/inventoryService");
 const { ORDER_STATUSES, validateTransition } = require("../services/orderStateMachine");
 const { emitOrderEvent } = require("../sockets/socketHandler");
 const { createRazorpayOrder, isRazorpayConfigured } = require("../services/razorpayService");
@@ -133,6 +133,14 @@ const createOrder = asyncHandler(async (req, res) => {
     throw new AppError("Order must contain at least one item", 400, "EMPTY_ORDER");
   }
 
+  if ((paymentMethod === "RAZORPAY" || paymentMethod === "ONLINE") && process.env.ENABLE_ONLINE_PAYMENTS !== "true") {
+    throw new AppError(
+      "Online payments are currently disabled. Please use Cash on Delivery (COD).",
+      400,
+      "ONLINE_PAYMENT_DISABLED"
+    );
+  }
+
   if (!addressId) {
     const defaultAddress =
       (await Address.findOne({ where: { user_id: req.user.id, is_default: true } })) ||
@@ -242,9 +250,9 @@ const createOrder = asyncHandler(async (req, res) => {
     // 4. Reserve Inventory (Row-Level Lock)
     await reserveInventory(pricingItems, order.id, shop.id, transaction);
 
-    // 5. Create Order Items
+    // 5. Create Order Items & Record Multi-Source Inventory Allocations
     for (const item of pricing.items) {
-      await OrderItem.create(
+      const createdItem = await OrderItem.create(
         {
           order_id: order.id,
           product_id: item.productId,
@@ -257,6 +265,14 @@ const createOrder = asyncHandler(async (req, res) => {
         },
         { transaction }
       );
+
+      await allocateBalancesForOrderItem({
+        orderItem: createdItem,
+        shopId: shop.id,
+        orderId: order.id,
+        performedById: req.user.id,
+        transaction,
+      });
     }
 
     // 6. Record Status History
@@ -305,7 +321,7 @@ const createOrder = asyncHandler(async (req, res) => {
         orderId: razorpayOrder.id,
         amount: pricing.totalAmountPaise,
         currency: "INR",
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || "rzp_test_placeholder",
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || "",
       };
     } else {
       // COD

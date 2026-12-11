@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -110,7 +111,7 @@ export default function CartPage() {
             </h1>
             {shop && (
               <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
-                <Store className="w-3.5 h-3.5 text-indigo-600" />
+                <Store className="w-3.5 h-3.5 text-[#DA2627]" />
                 Ordering from: <span className="font-bold text-slate-700">{shop.name}</span>
               </p>
             )}
@@ -148,13 +149,11 @@ export default function CartPage() {
                   {/* Image & Title */}
                   <div className="flex items-center gap-4 min-w-0">
                     <div className="w-16 h-16 rounded-2xl bg-slate-50 p-2 border border-slate-100 shrink-0">
-                      <img
+                      <Image
                         src={prod.image || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=200"}
-                        alt={prod.name}
+                        alt={prod.name || "Product"}
                         width={80}
                         height={80}
-                        loading="lazy"
-                        decoding="async"
                         className="w-full h-full object-contain"
                       />
                     </div>
@@ -230,7 +229,7 @@ export default function CartPage() {
           {/* Coupon Box */}
           <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-indigo-600" /> Apply Promo Code
+              <Tag className="w-3.5 h-3.5 text-[#DA2627]" /> Apply Promo Code
             </h3>
 
             {appliedCoupon ? (
@@ -258,7 +257,7 @@ export default function CartPage() {
                     placeholder="Enter coupon code (e.g. SAVE50)"
                     value={inputCoupon}
                     onChange={(e) => setInputCoupon(e.target.value.toUpperCase())}
-                    className="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-xs font-mono uppercase tracking-wider border border-slate-200 outline-hidden focus:bg-white focus:border-indigo-500"
+                    className="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-xs font-mono uppercase tracking-wider border border-slate-200 outline-hidden focus:bg-white focus:border-[#DA2627]/30"
                   />
                   <button
                     type="submit"

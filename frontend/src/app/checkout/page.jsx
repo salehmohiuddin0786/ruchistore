@@ -517,7 +517,7 @@ export default function CheckoutPage() {
 
             {/* Ordering for someone else toggle & inputs */}
             <div className="pt-2">
-              <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#DA2627]/10 border border-[#DA2627]/30 space-y-3">
                 <label className="flex items-center gap-2.5 cursor-pointer select-none">
                   <input
                     type="checkbox"
@@ -526,7 +526,7 @@ export default function CheckoutPage() {
                     className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                   />
                   <span className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                    <Gift className="w-4 h-4 text-indigo-600" />
+                    <Gift className="w-4 h-4 text-[#DA2627]" />
                     Ordering for someone else? (Gift, friend, or family)
                   </span>
                 </label>
@@ -544,7 +544,7 @@ export default function CheckoutPage() {
                           placeholder="Full Name (e.g. Ayesha Khan)"
                           value={recipientName}
                           onChange={(e) => setRecipientName(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 outline-hidden focus:border-indigo-500 font-medium"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 outline-hidden focus:border-[#DA2627]/30 font-medium"
                         />
                       </div>
                       <div>
@@ -561,12 +561,12 @@ export default function CheckoutPage() {
                             onChange={(e) =>
                               setRecipientPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
                             }
-                            className="w-full pl-11 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 outline-hidden focus:border-indigo-500 font-medium"
+                            className="w-full pl-11 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 outline-hidden focus:border-[#DA2627]/30 font-medium"
                           />
                         </div>
                       </div>
                     </div>
-                    <p className="text-[11px] text-indigo-800 font-medium bg-white/70 p-2.5 rounded-xl border border-indigo-100">
+                    <p className="text-[11px] text-[#DA2627] font-medium bg-white/70 p-2.5 rounded-xl border border-[#DA2627]/30">
                       ℹ️ Our delivery partner will call this mobile number on arrival and verify the handover OTP with this recipient.
                     </p>
                   </div>
@@ -584,7 +584,7 @@ export default function CheckoutPage() {
                 placeholder="e.g. Leave with security guard, don't ring bell"
                 value={deliveryInstructions}
                 onChange={(e) => setDeliveryInstructions(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 outline-hidden focus:bg-white focus:border-indigo-500 font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 outline-hidden focus:bg-white focus:border-[#DA2627]/30 font-medium"
               />
             </div>
           </div>
@@ -660,7 +660,7 @@ export default function CheckoutPage() {
                 className="p-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/80 transition-all cursor-pointer hover:border-slate-300 flex items-center justify-between relative group"
               >
                 <div className="flex items-center gap-3 opacity-75">
-                  <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200/50 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-[#DA2627]/10 text-[#DA2627] border border-[#DA2627]/30 flex items-center justify-center">
                     <CreditCard className="w-5 h-5" />
                   </div>
                   <div>
@@ -726,7 +726,7 @@ export default function CheckoutPage() {
             {shop && (
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 truncate">
-                  <Store className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <Store className="w-4 h-4 text-[#DA2627] shrink-0" />
                   <div className="text-xs truncate">
                     <span className="font-bold text-slate-800 block truncate">{shop.name}</span>
                     <span className="text-slate-400">⚡ 10-15 mins delivery</span>

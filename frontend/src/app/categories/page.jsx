@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Apple,
@@ -52,7 +53,7 @@ const COLOR_MAP = {
   beverages: "from-cyan-500/10 to-blue-500/10 text-cyan-700 border-cyan-200/60",
   biscuits: "from-amber-500/10 to-yellow-500/10 text-amber-700 border-amber-200/60",
   chocolates: "from-pink-500/10 to-rose-500/10 text-pink-600 border-pink-200/60",
-  "personal-care": "from-purple-500/10 to-indigo-500/10 text-purple-600 border-purple-200/60",
+  "personal-care": "from-[#DA2627]/10 to-[#191919]/10 text-[#DA2627] border-[#DA2627]/30",
   household: "from-slate-500/10 to-slate-600/10 text-slate-700 border-slate-200/60",
   cleaning: "from-sky-500/10 to-blue-500/10 text-sky-600 border-sky-200/60",
   "baby-care": "from-rose-500/10 to-pink-500/10 text-rose-500 border-rose-200/60",
@@ -106,7 +107,7 @@ export default function CategoriesPage() {
             const Icon = ICON_MAP[cat.slug] || Package;
             const colorClass =
               COLOR_MAP[cat.slug] ||
-              "from-indigo-500/10 to-purple-500/10 text-indigo-600 border-indigo-200/60";
+              "from-[#DA2627]/10 to-[#191919]/10 text-[#DA2627] border-[#DA2627]/30";
 
             return (
               <motion.div
@@ -124,24 +125,22 @@ export default function CategoriesPage() {
                     className={`w-20 h-20 rounded-2xl bg-gradient-to-b ${colorClass} border flex items-center justify-center p-3 group-hover:scale-105 transition-transform duration-300`}
                   >
                     {cat.image ? (
-                      <img
+                      <Image
                         src={cat.image}
                         alt={cat.name}
                         width={64}
                         height={64}
-                        loading="lazy"
-                        decoding="async"
                         className="w-full h-full object-contain"
                         onError={(e) => {
-                          e.target.style.display = "none";
-                          e.target.nextSibling.style.display = "block";
+                          e.currentTarget.style.display = "none";
+                          if (e.currentTarget.nextSibling) e.currentTarget.nextSibling.style.display = "block";
                         }}
                       />
                     ) : null}
                     <Icon className={`w-10 h-10 ${cat.image ? "hidden" : "block"}`} />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#DA2627] transition-colors line-clamp-1">
                       {cat.name}
                     </h3>
                     <span className="text-[11px] text-slate-400 font-medium flex items-center justify-center gap-1 mt-1 group-hover:text-slate-600">

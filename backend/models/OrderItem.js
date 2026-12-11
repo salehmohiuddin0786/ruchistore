@@ -41,6 +41,14 @@ module.exports = (sequelize) => {
         type: DataTypes.DECIMAL(10, 2),
         allowNull: false,
       },
+      cost_price: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: true,
+      },
+      primary_source: {
+        type: DataTypes.ENUM("SHOP_OWNED", "RUCHI_SUPPLIED", "MIXED"),
+        allowNull: true,
+      },
     },
     {
       tableName: "order_items",

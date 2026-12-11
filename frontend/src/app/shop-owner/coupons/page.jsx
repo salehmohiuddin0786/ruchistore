@@ -96,7 +96,7 @@ export default function ShopOwnerCouponsPage() {
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create Coupon
         </button>
@@ -104,8 +104,8 @@ export default function ShopOwnerCouponsPage() {
 
       {/* Add Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4 text-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191919]/60 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl space-y-4 text-xs">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h2 className="text-sm font-bold text-slate-900">Create Promotional Voucher</h2>
               <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -190,7 +190,7 @@ export default function ShopOwnerCouponsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700 shadow-xs"
+                  className="px-5 py-2 rounded-xl bg-[#DC2626] text-white font-bold hover:bg-[#B91C1C] shadow-xs"
                 >
                   Create Coupon
                 </button>
@@ -209,7 +209,7 @@ export default function ShopOwnerCouponsPage() {
         </div>
       ) : coupons.length === 0 ? (
         <div className="bg-white rounded-3xl border border-dashed border-slate-200 p-12 text-center space-y-3">
-          <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 bg-[#DC2626]/10 text-[#DC2626] rounded-2xl flex items-center justify-center mx-auto">
             <Tag className="w-6 h-6" />
           </div>
           <h3 className="text-sm font-bold text-slate-800">No Active Coupons Found</h3>
@@ -218,7 +218,7 @@ export default function ShopOwnerCouponsPage() {
           </p>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             Create Your First Coupon
           </button>
@@ -233,11 +233,11 @@ export default function ShopOwnerCouponsPage() {
             return (
               <div
                 key={coupon.id}
-                className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3 hover:border-purple-200 transition-colors"
+                className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3 hover:border-[#DC2626]/30 transition-colors"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-black text-purple-700 bg-purple-50 px-2.5 py-1 rounded-xl text-xs border border-purple-100">
+                    <span className="font-mono font-black text-[#DC2626] bg-[#DC2626]/10 px-2.5 py-1 rounded-xl text-xs border border-[#DC2626]/30">
                       {coupon.code}
                     </span>
                     <button

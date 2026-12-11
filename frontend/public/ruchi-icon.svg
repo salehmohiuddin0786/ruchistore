@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Kirana Awning -->
+  <path d="M18 16H102L110 42H10L18 16Z" fill="#DC2626"/>
+  <path d="M36 16H52L50 42H32L36 16Z" fill="#FFF7F7"/>
+  <path d="M68 16H84L88 42H70L68 16Z" fill="#FFF7F7"/>
+  <!-- Scallops -->
+  <circle cx="21" cy="42" r="11" fill="#DC2626"/>
+  <circle cx="41" cy="42" r="11" fill="#18181B"/>
+  <circle cx="60" cy="42" r="11" fill="#DC2626"/>
+  <circle cx="79" cy="42" r="11" fill="#18181B"/>
+  <circle cx="99" cy="42" r="11" fill="#DC2626"/>
+  <!-- Shop Left Frame (L) + R Monogram -->
+  <path d="M22 54H37V88H56V102H22V54Z" fill="#18181B"/>
+  <path d="M56 54H83C95 54 102 60 102 70C102 77 97 82 89 84L104 102H86L73 86H70V102H56V54ZM70 66V75H82C86 75 88 73 88 70.5C88 68 86 66 82 66H70Z" fill="#DC2626"/>
+</svg>

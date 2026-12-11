@@ -15,6 +15,17 @@ import {
   ArrowLeft,
   LogOut,
   Sparkles,
+  Warehouse,
+  Menu,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  FolderTree,
+  Users,
+  BarChart3,
+  Bell,
+  Percent,
+  Search,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -22,13 +33,12 @@ import apiClient from "../../api/apiClient";
 import socket from "../../lib/socket";
 import { useToast } from "../../context/ToastContext";
 import PendingApprovalCard from "../../components/PendingApprovalCard";
+import RuchiLogo from "../../components/RuchiLogo";
+import { Breadcrumbs } from "../../components/portal/PortalUI";
 
 export default function ShopOwnerLayout({ children }) {
   const pathname = usePathname();
-
-  if (pathname === "/shop-owner/login") {
-    return <>{children}</>;
-  }
+  const isLoginRoute = pathname === "/shop-owner/login";
 
   const {
     user,
@@ -43,9 +53,13 @@ export default function ShopOwnerLayout({ children }) {
 
   const [shop, setShop] = useState(null);
   const [isOpen, setIsOpen] = useState(true);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [globalSearch, setGlobalSearch] = useState("");
+  const [unreadAlerts, setUnreadAlerts] = useState(0);
 
-  const [ownerEmail, setOwnerEmail] = useState("owner@store");
-  const [ownerPassword, setOwnerPassword] = useState("Admin@123");
+  const [ownerEmail, setOwnerEmail] = useState("");
+  const [ownerPassword, setOwnerPassword] = useState("");
 
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState("");
@@ -207,10 +221,19 @@ export default function ShopOwnerLayout({ children }) {
   ========================================================= */
 
   useEffect(() => {
-    if (!loading && isAuthenticated && isShopOwner) {
+    if (!isLoginRoute && !loading && isAuthenticated && isShopOwner) {
       loadShopInfo();
+      apiClient
+        .get("/shop-owner/notifications")
+        .then((res) => {
+          if (res.data?.success) {
+            const list = res.data.data?.alerts || [];
+            setUnreadAlerts(list.length);
+          }
+        })
+        .catch(() => {});
     }
-  }, [loading, isAuthenticated, isShopOwner]);
+  }, [isLoginRoute, loading, isAuthenticated, isShopOwner]);
 
   /* =========================================================
      CLEANUP SOCKET
@@ -274,46 +297,43 @@ export default function ShopOwnerLayout({ children }) {
      NAVIGATION
   ========================================================= */
 
-  const navLinks = [
+  const navGroups = [
     {
-      href: "/shop-owner/dashboard",
-      label: "Dashboard",
-      icon: LayoutDashboard,
+      title: "Retail Operations",
+      links: [
+        { href: "/shop-owner/dashboard", label: "Dashboard", icon: LayoutDashboard },
+        { href: "/shop-owner/orders", label: "Orders", icon: ShoppingBag },
+        { href: "/shop-owner/products", label: "Products", icon: Package },
+        { href: "/shop-owner/categories", label: "Categories", icon: FolderTree },
+        { href: "/shop-owner/inventory", label: "My Inventory", icon: Layers },
+      ],
     },
     {
-      href: "/shop-owner/orders",
-      label: "Orders",
-      icon: ShoppingBag,
+      title: "Warehouse & Wholesale",
+      links: [
+        { href: "/shop-owner/warehouse", label: "Warehouse Catalogue", icon: Warehouse },
+        { href: "/shop-owner/transfers", label: "Stock Transfers", icon: Layers },
+        { href: "/shop-owner/purchase-orders", label: "Wholesale Orders", icon: ShoppingBag },
+      ],
     },
     {
-      href: "/shop-owner/products",
-      label: "Products",
-      icon: Package,
+      title: "Customers, Staff & Growth",
+      links: [
+        { href: "/shop-owner/customers", label: "Customers & Reviews", icon: Users },
+        { href: "/shop-owner/analytics", label: "Analytics & Reports", icon: BarChart3 },
+        { href: "/shop-owner/offers", label: "Offers & Campaigns", icon: Percent },
+        { href: "/shop-owner/coupons", label: "Coupons", icon: Tag },
+      ],
     },
     {
-      href: "/shop-owner/inventory",
-      label: "Inventory",
-      icon: Layers,
-    },
-    {
-      href: "/shop-owner/profile",
-      label: "Store Profile",
-      icon: Store,
-    },
-    {
-      href: "/shop-owner/coupons",
-      label: "Coupons",
-      icon: Tag,
-    },
-    {
-      href: "/shop-owner/earnings",
-      label: "Earnings",
-      icon: IndianRupee,
-    },
-    {
-      href: "/shop-owner/settings",
-      label: "Settings",
-      icon: Settings,
+      title: "Finance & Store",
+      links: [
+        { href: "/shop-owner/earnings", label: "Earnings & Settlements", icon: IndianRupee },
+        { href: "/shop-owner/staff", label: "Staff & Permissions", icon: Users },
+        { href: "/shop-owner/notifications", label: "Notifications", icon: Bell },
+        { href: "/shop-owner/profile", label: "Store Profile", icon: Store },
+        { href: "/shop-owner/settings", label: "Settings", icon: Settings },
+      ],
     },
   ];
 
@@ -325,15 +345,19 @@ export default function ShopOwnerLayout({ children }) {
     }
   }, [loading, isAuthenticated, isShopOwner, pathname, router]);
 
+  if (isLoginRoute) {
+    return <>{children}</>;
+  }
+
   /* =========================================================
      LOADING STATE
   ========================================================= */
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center justify-center space-y-3">
-        <Store className="w-10 h-10 text-purple-500 animate-pulse" />
-        <p className="text-xs text-slate-400 font-bold">Verifying store credentials & security permissions...</p>
+      <div className="min-h-screen bg-[#F8F8F8] text-[#191919] flex flex-col items-center justify-center space-y-3">
+        <Store className="w-10 h-10 text-[#DA2627] animate-pulse" />
+        <p className="text-xs text-[#6B7280] font-bold">Verifying store credentials & security permissions...</p>
       </div>
     );
   }
@@ -365,15 +389,15 @@ export default function ShopOwnerLayout({ children }) {
 
   if (!isAuthenticated || !isShopOwner) {
     return (
-      <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center justify-center p-4 space-y-4 text-center">
-        <Store className="w-12 h-12 text-purple-500 animate-pulse" />
-        <h2 className="text-xl font-black text-white">Merchant Authentication Required</h2>
-        <p className="text-xs text-slate-400 max-w-sm">
+      <div className="min-h-screen bg-[#F8F8F8] text-[#191919] flex flex-col items-center justify-center p-4 space-y-4 text-center">
+        <Store className="w-12 h-12 text-[#DA2627] animate-pulse" />
+        <h2 className="text-xl font-black text-[#191919]">Merchant Authentication Required</h2>
+        <p className="text-xs text-[#6B7280] max-w-sm">
           You need an approved Shop Owner account to view this portal. Redirecting to merchant login...
         </p>
         <Link
           href="/shop-owner/login"
-          className="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition-all"
+          className="px-6 py-3 rounded-xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-xs shadow-lg shadow-[#DA2627]/25 transition-all"
         >
           Go to Shop Owner Login
         </Link>
@@ -386,148 +410,200 @@ export default function ShopOwnerLayout({ children }) {
   ========================================================= */
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="shop-owner-portal min-h-screen lg:h-screen lg:overflow-hidden bg-[#FAF9F7] text-[#191919] flex flex-col lg:flex-row">
+      {/* Mobile Overlay */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#191919]/55 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
 
-      {/* =====================================================
-          TOP BAR
-      ===================================================== */}
-
-      <header className="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800">
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-
-          {/* Logo / Shop */}
-          <div className="flex items-center gap-3">
-
-            <Link
-              href="/"
-              className="text-slate-400 hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
+      {/* Fixed 100vh Collapsible Dark-Glass Sidebar */}
+      <aside
+        className={`fixed lg:static inset-y-0 left-0 z-50 h-screen shrink-0 bg-[#191919]/95 backdrop-blur-xl text-white border-r border-white/10 flex flex-col justify-between shadow-2xl transition-all duration-200 ${
+          sidebarCollapsed ? "lg:w-20" : "lg:w-64"
+        } ${mobileNavOpen ? "translate-x-0 w-64" : "-translate-x-full lg:translate-x-0"}`}
+      >
+        <div className="flex flex-col min-h-0 flex-1">
+          {/* Brand Header */}
+          <div className="h-16 px-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <Link href="/shop-owner/dashboard" className="flex items-center gap-2.5 min-w-0">
+              <RuchiLogo showText={!sidebarCollapsed} dark size="sm" subtitle={shop?.name || "Shop Owner Panel"} />
             </Link>
 
-            <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Toggle sidebar"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              className="hidden lg:flex p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"
+            >
+              {sidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              aria-label="Close navigation"
+              onClick={() => setMobileNavOpen(false)}
+              className="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
 
-              <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center font-black">
-                <Store className="w-5 h-5" />
+          {/* Scrollable Grouped Navigation */}
+          <nav className="flex-1 overflow-y-auto no-scrollbar p-3 space-y-5">
+            {navGroups.map((group) => (
+              <div key={group.title} className="space-y-1">
+                {!sidebarCollapsed && (
+                  <p className="px-3 text-[10px] font-black uppercase tracking-wider text-white/45">
+                    {group.title}
+                  </p>
+                )}
+                {group.links.map((link) => {
+                  const Icon = link.icon;
+                  const isActive = pathname === link.href || (link.href !== "/shop-owner/dashboard" && pathname.startsWith(link.href + "/"));
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      title={sidebarCollapsed ? link.label : undefined}
+                      onClick={() => setMobileNavOpen(false)}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        isActive
+                          ? "bg-[#DA2627] text-white shadow-xs"
+                          : "text-white/75 hover:bg-white/10 hover:text-white"
+                      } ${sidebarCollapsed ? "justify-center" : ""}`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      {!sidebarCollapsed && <span className="truncate">{link.label}</span>}
+                    </Link>
+                  );
+                })}
               </div>
+            ))}
+          </nav>
+        </div>
 
-              <div>
-                <span className="font-black text-sm tracking-tight block">
-                  {shop?.name || "RUCHI STORE"}
-                </span>
+        {/* Footer Identity & Actions */}
+        <div className="p-3 border-t border-white/10 space-y-2 shrink-0">
+          {!sidebarCollapsed && (
+            <div className="px-2.5 py-2 rounded-xl bg-white/5 border border-white/10">
+              <p className="text-[11px] font-bold text-white truncate">{user?.name || "Merchant"}</p>
+              <p className="text-[10px] text-white/60 truncate">{user?.email || user?.phone}</p>
+            </div>
+          )}
+          <Link
+            href="/"
+            title="Storefront"
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-white/70 hover:bg-white/10 hover:text-white ${sidebarCollapsed ? "justify-center" : ""}`}
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            {!sidebarCollapsed && <span>Storefront</span>}
+          </Link>
+          <button
+            type="button"
+            onClick={logout}
+            title="Sign Out"
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-[#DA2627] transition-colors cursor-pointer ${sidebarCollapsed ? "justify-center" : ""}`}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            {!sidebarCollapsed && <span>Sign Out</span>}
+          </button>
+        </div>
+      </aside>
 
-                <span className="text-[10px] text-purple-400 font-bold uppercase tracking-wider">
-                  Shop Owner Portal
-                </span>
-              </div>
-
+      {/* Independent Scrollable Main Content Area */}
+      <div className="flex-1 min-w-0 flex flex-col lg:h-screen lg:overflow-hidden">
+        <header className="h-16 ruchi-glass-header sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setMobileNavOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-white text-[#191919] border border-[#191919]/20 cursor-pointer shrink-0"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="min-w-0">
+              <Breadcrumbs rootLabel={shop?.name || "Shop Owner"} rootHref="/shop-owner/dashboard" />
             </div>
           </div>
 
-          {/* Store Status + Logout */}
-          <div className="flex items-center gap-2.5">
-
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (globalSearch.trim()) {
+                  router.push(`/shop-owner/products?q=${encodeURIComponent(globalSearch.trim())}`);
+                }
+              }}
+              className="hidden xl:flex items-center relative w-56"
+            >
+              <Search className="w-3.5 h-3.5 text-[#6B7280] absolute left-3 pointer-events-none" />
+              <input
+                type="search"
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                placeholder="Quick search products..."
+                aria-label="Quick search products"
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs"
+              />
+            </form>
+            <Link
+              href="/shop-owner/warehouse"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E5E7EB] text-xs font-bold text-[#191919] hover:border-[#DC2626]/40 hover:text-[#DC2626] transition-colors"
+            >
+              <Warehouse className="w-3.5 h-3.5 text-[#DC2626]" />
+              Order Stock
+            </Link>
+            <Link
+              href="/shop-owner/notifications"
+              className="relative p-2 rounded-xl bg-white/80 border border-[#E5E7EB] text-[#191919] hover:border-[#DC2626]/40 transition-colors"
+              title="Notifications"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadAlerts > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#DC2626] text-white text-[9px] font-black flex items-center justify-center">
+                  {unreadAlerts > 9 ? "9+" : unreadAlerts}
+                </span>
+              )}
+            </Link>
+            <Link
+              href="/shop-owner/profile"
+              className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#DC2626]/30 transition-colors"
+              title="Store Profile"
+            >
+              <div className="w-6 h-6 rounded-full bg-[#DC2626] text-white text-[10px] font-black flex items-center justify-center">
+                {(user?.name || "S").slice(0, 1).toUpperCase()}
+              </div>
+              <span className="text-xs font-bold text-[#191919] max-w-[100px] truncate">
+                {user?.name || "Merchant"}
+              </span>
+            </Link>
             <button
+              type="button"
               onClick={toggleStoreStatus}
-              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer shrink-0 ${
                 isOpen
-                  ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
-                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:text-white"
+                  ? "bg-[#16A34A] text-white shadow-xs"
+                  : "bg-[#F8F8F8] text-[#6B7280] border border-[#E5E7EB] hover:bg-[#E5E7EB]"
               }`}
             >
-              <span
-                className={`w-2.5 h-2.5 rounded-full ${
-                  isOpen
-                    ? "bg-slate-950 animate-ping"
-                    : "bg-red-500"
-                }`}
-              />
-
-              {isOpen
-                ? "Store Open"
-                : "Store Closed"}
+              <span className={`w-2 h-2 rounded-full ${isOpen ? "bg-white animate-pulse" : "bg-[#DC2626]"}`} />
+              {isOpen ? "Store Open" : "Store Closed"}
             </button>
-
-            <button
-              onClick={logout}
-              title="Sign Out"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-slate-800 hover:bg-rose-950/60 hover:text-rose-400 text-slate-400 text-xs font-bold transition-colors cursor-pointer border border-slate-700/60"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-
-              <span className="hidden sm:inline">
-                Sign Out
-              </span>
-            </button>
-
           </div>
-        </div>
+        </header>
 
-        {/* Navigation */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto border-t border-slate-800 py-1.5">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
+          <div className="max-w-7xl w-full mx-auto">{children}</div>
 
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            const isActive =
-              pathname === link.href;
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-colors ${
-                  isActive
-                    ? "bg-purple-600/30 text-purple-300 border border-purple-500/40"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {link.label}
-              </Link>
-            );
-          })}
-
-        </div>
-      </header>
-
-      {/* =====================================================
-          MAIN CONTENT
-      ===================================================== */}
-
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
-
-        <div>
-          {children}
-        </div>
-
-        {/* Footer */}
-        <footer className="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-
-          <p>
-            © 2026 DigitalCrowdTech. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-
-            <span>
-              Support: support@digitalcrowdtech.in |
-              +91 9985960692
-            </span>
-
-            <a
-              href="https://digitalcrowdtech.in/#"
-              target="_blank"
-              rel="noreferrer"
-              className="text-purple-600 font-bold hover:underline"
-            >
-              @digitalcrowdtech
-            </a>
-
-          </div>
-        </footer>
-
-      </main>
+          <footer className="max-w-7xl w-full mx-auto mt-12 pt-6 border-t border-[#E5E7EB] text-xs text-[#6B7280] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 Ruchi Store. All rights reserved.</p>
+            <span>Support: support@digitalcrowdtech.in | +91 9985960692</span>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }

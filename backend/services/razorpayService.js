@@ -49,8 +49,15 @@ const createRazorpayOrder = async (amountPaise, receipt) => {
  * Verifies Razorpay Payment Signature
  */
 const verifyPaymentSignature = (orderId, paymentId, signature) => {
+  if (!orderId || !paymentId || !signature || typeof signature !== "string") {
+    return false;
+  }
+
   if (!keySecret || keySecret.includes("placeholder")) {
-    return true; // Dev mode fallback
+    if (process.env.NODE_ENV !== "production" && process.env.ALLOW_MOCK_PAYMENTS === "true") {
+      return true;
+    }
+    return false;
   }
 
   const expectedSignature = crypto
@@ -58,11 +65,33 @@ const verifyPaymentSignature = (orderId, paymentId, signature) => {
     .update(`${orderId}|${paymentId}`)
     .digest("hex");
 
-  return expectedSignature === signature;
+  const expectedBuf = Buffer.from(expectedSignature, "utf8");
+  const sigBuf = Buffer.from(signature, "utf8");
+  if (expectedBuf.length !== sigBuf.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(expectedBuf, sigBuf);
+};
+
+/**
+ * Initiates a Razorpay Refund for a captured payment
+ * @param {string} paymentId
+ * @param {number} amountPaise
+ * @param {Object} notes
+ */
+const createRazorpayRefund = async (paymentId, amountPaise, notes = {}) => {
+  if (!instance) {
+    throw new Error("Razorpay gateway is not configured for live refunds");
+  }
+  return await instance.payments.refund(paymentId, {
+    amount: amountPaise,
+    notes,
+  });
 };
 
 module.exports = {
   createRazorpayOrder,
   verifyPaymentSignature,
+  createRazorpayRefund,
   isRazorpayConfigured: !!instance,
 };

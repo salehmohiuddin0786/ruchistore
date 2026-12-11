@@ -45,11 +45,20 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "10mb" }));
+app.use(
+  express.json({
+    limit: "10mb",
+    verify: (req, res, buf) => {
+      if (req.originalUrl && req.originalUrl.startsWith("/api/payments/webhook")) {
+        req.rawBody = buf;
+      }
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
 
-// Lightweight built-in Brotli/Gzip compression for JSON & text responses (> 1KB)
+// Async Brotli/Gzip compression for JSON & text responses (> 1KB)
 app.use((req, res, next) => {
   const acceptEncoding = req.headers["accept-encoding"] || "";
   if (!/\b(br|gzip)\b/i.test(acceptEncoding)) return next();
@@ -61,14 +70,18 @@ app.use((req, res, next) => {
       if (Buffer.byteLength(payload) < 1024) {
         return origJson(body);
       }
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.setHeader("Vary", "Accept-Encoding");
-      if (/\bbr\b/i.test(acceptEncoding)) {
-        res.setHeader("Content-Encoding", "br");
-        return res.send(zlib.brotliCompressSync(payload));
-      }
-      res.setHeader("Content-Encoding", "gzip");
-      return res.send(zlib.gzipSync(payload));
+      const useBr = /\bbr\b/i.test(acceptEncoding);
+      const compressFn = useBr ? zlib.brotliCompress : zlib.gzip;
+      compressFn(payload, (err, compressed) => {
+        if (err || res.headersSent) {
+          return origJson(body);
+        }
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Vary", "Accept-Encoding");
+        res.setHeader("Content-Encoding", useBr ? "br" : "gzip");
+        return res.send(compressed);
+      });
+      return res;
     } catch {
       return origJson(body);
     }
@@ -147,6 +160,18 @@ app.use("/api/payments", require("./routes/payment.routes"));
 
 app.use("/api/delivery", require("./routes/delivery.routes"));
 app.use("/api/shop-owner", require("./routes/shopOwner.routes"));
+app.use("/api/inventory", require("./routes/inventory.routes"));
+app.use("/api/wholesale", require("./routes/wholesale.routes"));
+app.use("/api/purchase-orders", require("./routes/purchaseOrder.routes"));
+const { invoiceRouter, settlementRouter, reportRouter } = require("./routes/finance.routes");
+
+app.use("/api/warehouse", require("./routes/warehouse.routes"));
+app.use("/api/stock-transfers", require("./routes/stockTransfer.routes"));
+app.use("/api/suppliers", require("./routes/supplier.routes"));
+app.use("/api/invoices", invoiceRouter);
+app.use("/api/settlements", settlementRouter);
+app.use("/api/reports", reportRouter);
+app.use("/api/finance-erp", require("./routes/financeErp.routes"));
 app.use("/api/admin", require("./routes/admin.routes"));
 
 app.use("/api/reviews", require("./routes/reviews.routes"));

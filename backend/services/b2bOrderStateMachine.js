@@ -1,0 +1,101 @@
+const B2B_STATUSES = {
+  DRAFT: "DRAFT",
+  SUBMITTED: "SUBMITTED",
+  UNDER_REVIEW: "UNDER_REVIEW",
+  CONFIRMED: "CONFIRMED",
+  PAYMENT_PENDING: "PAYMENT_PENDING",
+  PAID: "PAID",
+  PICKING: "PICKING",
+  PACKED: "PACKED",
+  READY_FOR_DISPATCH: "READY_FOR_DISPATCH",
+  READY_FOR_PICKUP: "READY_FOR_PICKUP",
+  IN_TRANSIT: "IN_TRANSIT",
+  DELIVERED: "DELIVERED",
+  COLLECTED: "COLLECTED",
+  COMPLETED: "COMPLETED",
+  PARTIALLY_FULFILLED: "PARTIALLY_FULFILLED",
+  CANCELLED: "CANCELLED",
+  RETURN_REQUESTED: "RETURN_REQUESTED",
+  RETURNED: "RETURNED",
+};
+
+const ALLOWED_TRANSITIONS = {
+  DRAFT: ["SUBMITTED", "CANCELLED"],
+  SUBMITTED: ["UNDER_REVIEW", "CONFIRMED", "CANCELLED"],
+  UNDER_REVIEW: ["CONFIRMED", "CANCELLED"],
+  CONFIRMED: ["PAYMENT_PENDING", "PAID", "PICKING", "CANCELLED"],
+  PAYMENT_PENDING: ["PAID", "CANCELLED"],
+  PAID: ["PICKING", "CANCELLED"],
+  PICKING: ["PACKED", "PARTIALLY_FULFILLED", "CANCELLED"],
+  PACKED: ["READY_FOR_DISPATCH", "READY_FOR_PICKUP", "PARTIALLY_FULFILLED"],
+  PARTIALLY_FULFILLED: ["READY_FOR_DISPATCH", "READY_FOR_PICKUP", "COMPLETED"],
+  READY_FOR_DISPATCH: ["IN_TRANSIT", "CANCELLED"],
+  IN_TRANSIT: ["DELIVERED", "PARTIALLY_FULFILLED"],
+  DELIVERED: ["COMPLETED", "RETURN_REQUESTED"],
+  READY_FOR_PICKUP: ["COLLECTED", "CANCELLED"],
+  COLLECTED: ["COMPLETED", "RETURN_REQUESTED"],
+  COMPLETED: ["RETURN_REQUESTED"],
+  RETURN_REQUESTED: ["RETURNED", "COMPLETED"],
+  RETURNED: [],
+  CANCELLED: [],
+};
+
+const ROLE_PERMISSIONS = {
+  SHOP_OWNER: ["SUBMITTED", "CANCELLED", "COMPLETED", "RETURN_REQUESTED"],
+  WAREHOUSE_STAFF: [
+    "PICKING",
+    "PACKED",
+    "READY_FOR_DISPATCH",
+    "READY_FOR_PICKUP",
+    "IN_TRANSIT",
+    "DELIVERED",
+    "COLLECTED",
+    "PARTIALLY_FULFILLED",
+    "RETURNED",
+  ],
+  WAREHOUSE_MANAGER: [
+    "CONFIRMED",
+    "PICKING",
+    "PACKED",
+    "READY_FOR_DISPATCH",
+    "READY_FOR_PICKUP",
+    "IN_TRANSIT",
+    "DELIVERED",
+    "COLLECTED",
+    "PARTIALLY_FULFILLED",
+    "CANCELLED",
+    "RETURNED",
+  ],
+  FINANCE_ADMIN: ["PAYMENT_PENDING", "PAID", "CANCELLED"],
+  ADMIN: Object.values(B2B_STATUSES),
+};
+
+const validateB2BTransition = (currentStatus, nextStatus, actorRole) => {
+  if (!B2B_STATUSES[nextStatus]) {
+    return { valid: false, reason: `Unknown B2B status: ${nextStatus}` };
+  }
+
+  const allowedNext = ALLOWED_TRANSITIONS[currentStatus] || [];
+  if (!allowedNext.includes(nextStatus)) {
+    return {
+      valid: false,
+      reason: `Illegal B2B PO transition from ${currentStatus} to ${nextStatus}`,
+    };
+  }
+
+  const roleAllowed = ROLE_PERMISSIONS[actorRole] || [];
+  if (!roleAllowed.includes(nextStatus)) {
+    return {
+      valid: false,
+      reason: `Role ${actorRole} is not authorized to set B2B PO status to ${nextStatus}`,
+    };
+  }
+
+  return { valid: true };
+};
+
+module.exports = {
+  B2B_STATUSES,
+  ALLOWED_TRANSITIONS,
+  validateB2BTransition,
+};

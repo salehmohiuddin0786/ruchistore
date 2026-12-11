@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const shopOwnerController = require("../controllers/shopOwner.controller");
+const shopOwnerExt = require("../controllers/shopOwnerExtended.controller");
 const { protect, authorize } = require("../middleware/auth.middleware");
 const { uploadProduct, uploadShop } = require("../middleware/upload.middleware");
 
@@ -45,5 +46,17 @@ router.put(
 router.get("/earnings", shopOwnerController.getEarnings);
 router.post("/payout-request", shopOwnerController.requestPayout);
 router.post("/upload-image", uploadShop.single("image"), shopOwnerController.uploadImage);
+
+// Shop-scoped Warehouse Integration
+router.get("/warehouse/overview", shopOwnerController.getWarehouseOverview);
+router.post("/warehouse/returns", shopOwnerController.submitWarehouseReturn);
+
+// Analytics, Customers, Staff & Notifications
+router.get("/analytics", shopOwnerExt.getAnalytics);
+router.get("/customers", shopOwnerExt.getCustomers);
+router.get("/staff", shopOwnerExt.getStaff);
+router.post("/staff", shopOwnerExt.createStaff);
+router.put("/staff/:id", shopOwnerExt.updateStaff);
+router.get("/notifications", shopOwnerExt.getShopNotifications);
 
 module.exports = router;

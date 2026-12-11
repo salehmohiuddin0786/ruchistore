@@ -218,7 +218,7 @@ export default function LocationPage() {
               </h2>
               <button
                 onClick={() => setShowAddForm(!showAddForm)}
-                className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700"
+                className="flex items-center gap-1.5 text-xs font-bold text-[#DA2627] hover:text-[#DA2627]"
               >
                 <Plus className="w-4 h-4" />
                 {showAddForm ? "Cancel" : "Add New Address"}

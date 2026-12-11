@@ -78,7 +78,7 @@ export default function SupportPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Header */}
       <div className="text-center space-y-2 max-w-xl mx-auto">
-        <div className="w-14 h-14 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-xs">
+        <div className="w-14 h-14 rounded-3xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center mx-auto shadow-xs">
           <HelpCircle className="w-7 h-7" />
         </div>
         <h1 className="text-3xl font-black text-slate-900 tracking-tight">
@@ -103,7 +103,7 @@ export default function SupportPage() {
         </div>
 
         <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
             <Mail className="w-6 h-6" />
           </div>
           <div>
@@ -160,7 +160,7 @@ export default function SupportPage() {
       {/* Grievance / Ticket Form */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-indigo-600" />
+          <MessageSquare className="w-5 h-5 text-[#DA2627]" />
           <h2 className="text-lg font-bold text-slate-900">Send us a Message or Report Issue</h2>
         </div>
         <p className="text-xs text-slate-500">
@@ -177,7 +177,7 @@ export default function SupportPage() {
                 placeholder="e.g. Missing Item, Refund Request, Order Delay"
                 value={ticketSubject}
                 onChange={(e) => setTicketSubject(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-[#DA2627]/30"
               />
             </div>
             <div>
@@ -187,7 +187,7 @@ export default function SupportPage() {
                 placeholder="e.g. RS260930..."
                 value={orderNumber}
                 onChange={(e) => setOrderNumber(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-[#DA2627]/30"
               />
             </div>
           </div>
@@ -200,7 +200,7 @@ export default function SupportPage() {
               placeholder="Describe your issue with order items, payment, or delivery partner..."
               value={ticketMessage}
               onChange={(e) => setTicketMessage(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-hidden focus:bg-white focus:border-[#DA2627]/30"
             />
           </div>
 
@@ -208,7 +208,7 @@ export default function SupportPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 flex items-center gap-2 transition-all cursor-pointer"
+              className="px-6 py-3 rounded-2xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-xs shadow-md shadow-[#DA2627]/25 flex items-center gap-2 transition-all cursor-pointer"
             >
               <Send className="w-4 h-4" />
               {submitting ? "Sending..." : "Submit Inquiry"}

@@ -102,11 +102,11 @@ export default function OffersPage() {
                 className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4 relative overflow-hidden"
               >
                 {/* Top Accent Strip */}
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-indigo-500 to-amber-500" />
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-[#B91C1C] to-amber-500" />
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-xl text-sm tracking-wider">
+                    <span className="font-mono font-black text-[#DA2627] bg-[#DA2627]/10 border border-[#DA2627]/30 px-3 py-1 rounded-xl text-sm tracking-wider">
                       {coupon.code}
                     </span>
                     <span className="text-xs font-black text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">

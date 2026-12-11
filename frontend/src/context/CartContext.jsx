@@ -165,7 +165,7 @@ export const CartProvider = ({ children }) => {
       return { success: false };
     }
 
-    const newShopId = product.shop_id || product.shop?.id;
+    const newShopId = product.shop_id || product.shopId || product.shop?.id;
 
     // Handle Unauthenticated / Guest Cart
     if (!isAuthenticated) {
@@ -225,7 +225,6 @@ export const CartProvider = ({ children }) => {
 
     // Authenticated User Cart (Optimistic update for instant INP)
     const prevCart = cart;
-    const newShopId = product.shop_id || product.shopId || product.shop?.id;
     const currentShopId = prevCart?.shop?.id;
     const canOptimisticUpdate =
       replaceCart || !prevCart || !prevCart.items?.length || !currentShopId || Number(currentShopId) === Number(newShopId);

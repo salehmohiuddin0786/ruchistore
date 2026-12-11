@@ -5,7 +5,7 @@ import { ShieldCheck, ArrowLeft } from "lucide-react";
 export default function PrivacyPolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#DA2627] transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Store
       </Link>
 

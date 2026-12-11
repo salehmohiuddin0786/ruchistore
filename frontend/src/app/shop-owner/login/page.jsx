@@ -140,28 +140,28 @@ export default function ShopOwnerLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6">
-      <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+    <div className="min-h-screen bg-[#F8F8F8] text-[#191919] flex items-center justify-center p-4 sm:p-6">
+      <div className="max-w-md w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
         {/* Header */}
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-purple-600/30">
+          <div className="w-12 h-12 rounded-2xl bg-[#DC2626] flex items-center justify-center text-white font-bold shadow-lg shadow-[#DC2626]/25">
             <Store className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-white">Shop Owner Portal</h1>
-            <p className="text-xs text-slate-400">Ruchi Mart Store Management</p>
+            <h1 className="text-xl font-black text-[#191919]">Shop Owner Portal</h1>
+            <p className="text-xs text-[#6B7280]">Ruchi Mart Store Management</p>
           </div>
         </div>
 
         {/* Tab switch */}
-        <div className="flex p-1 bg-slate-800 rounded-2xl border border-slate-700/80">
+        <div className="flex p-1 bg-[#F8F8F8] rounded-2xl border border-[#E5E7EB]">
           <button
             type="button"
             onClick={() => setActiveTab("login")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               activeTab === "login"
-                ? "bg-purple-600 text-white shadow-md shadow-purple-600/25"
-                : "text-slate-400 hover:text-white"
+                ? "bg-[#DC2626] text-white shadow-md shadow-[#DC2626]/25"
+                : "text-[#6B7280] hover:text-[#191919]"
             }`}
           >
             Sign In
@@ -171,8 +171,8 @@ export default function ShopOwnerLoginPage() {
             onClick={() => setActiveTab("register")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               activeTab === "register"
-                ? "bg-purple-600 text-white shadow-md shadow-purple-600/25"
-                : "text-slate-400 hover:text-white"
+                ? "bg-[#DC2626] text-white shadow-md shadow-[#DC2626]/25"
+                : "text-[#6B7280] hover:text-[#191919]"
             }`}
           >
             Register Partner Store
@@ -183,9 +183,9 @@ export default function ShopOwnerLoginPage() {
         {activeTab === "login" ? (
           <>
             {/* Quick Demo Credentials */}
-            <div className="bg-purple-950/40 border border-purple-800/40 rounded-2xl p-4 text-xs space-y-1.5">
+            <div className="bg-[#DC2626]/10 border border-[#DC2626]/30 rounded-2xl p-4 text-xs space-y-1.5">
               <div className="flex items-center justify-between">
-                <p className="font-bold text-purple-300 flex items-center gap-1.5">
+                <p className="font-bold text-[#DC2626] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" /> Demo Owner Credentials
                 </p>
                 <button
@@ -194,16 +194,16 @@ export default function ShopOwnerLoginPage() {
                     setEmail("owner@store");
                     setPassword("Admin@123");
                   }}
-                  className="px-2 py-0.5 rounded-lg bg-purple-800 text-purple-200 text-[10px] font-bold hover:bg-purple-700 cursor-pointer"
+                  className="px-2 py-0.5 rounded-lg bg-[#DC2626]/10 text-white/80 text-[10px] font-bold hover:bg-[#B91C1C] cursor-pointer"
                 >
                   Autofill
                 </button>
               </div>
-              <p className="text-slate-300 font-mono">
-                Email: <strong className="text-white">owner@store</strong>
+              <p className="text-[#191919] font-mono">
+                Email: <strong className="text-[#191919]">owner@store</strong>
               </p>
-              <p className="text-slate-300 font-mono">
-                Pass: <strong className="text-white">Admin@123</strong>
+              <p className="text-[#191919] font-mono">
+                Pass: <strong className="text-[#191919]">Admin@123</strong>
               </p>
             </div>
 
@@ -215,7 +215,7 @@ export default function ShopOwnerLoginPage() {
 
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[#191919] uppercase tracking-wider mb-1.5">
                   Owner Username / Email
                 </label>
                 <input
@@ -223,13 +223,13 @@ export default function ShopOwnerLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="owner@store"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-medium text-sm outline-hidden focus:border-purple-400"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] font-medium text-sm outline-hidden focus:border-[#DC2626]/30"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[#191919] uppercase tracking-wider mb-1.5">
                   Password
                 </label>
                 <input
@@ -237,7 +237,7 @@ export default function ShopOwnerLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-medium text-sm outline-hidden focus:border-purple-400"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] font-medium text-sm outline-hidden focus:border-[#DC2626]/30"
                   required
                 />
               </div>
@@ -245,7 +245,7 @@ export default function ShopOwnerLoginPage() {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#DC2626] text-white font-bold text-sm shadow-lg shadow-[#DC2626]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 {loginLoading ? "Authenticating..." : "Sign In to Shop Owner Portal"}
               </button>
@@ -261,38 +261,38 @@ export default function ShopOwnerLoginPage() {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">Store / Supermarket Name *</label>
+              <label className="block text-xs font-bold text-[#191919] mb-1">Store / Supermarket Name *</label>
               <input
                 type="text"
                 value={regData.shopName}
                 onChange={(e) => setRegData({ ...regData, shopName: e.target.value })}
                 placeholder="e.g. Hyderabad Fresh Mart"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                 required
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Owner Name *</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">Owner Name *</label>
                 <input
                   type="text"
                   value={regData.ownerName}
                   onChange={(e) => setRegData({ ...regData, ownerName: e.target.value })}
                   placeholder="Your Name"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                   required
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Mobile (10 digits) *</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">Mobile (10 digits) *</label>
                 <input
                   type="tel"
                   maxLength={10}
                   value={regData.phone}
                   onChange={(e) => setRegData({ ...regData, phone: e.target.value.replace(/\D/g, "") })}
                   placeholder="9876543210"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                   required
                 />
               </div>
@@ -300,63 +300,63 @@ export default function ShopOwnerLoginPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Email (Optional)</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">Email (Optional)</label>
                 <input
                   type="email"
                   value={regData.email}
                   onChange={(e) => setRegData({ ...regData, email: e.target.value })}
                   placeholder="shop@store.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Password *</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">Password *</label>
                 <input
                   type="password"
                   value={regData.password}
                   onChange={(e) => setRegData({ ...regData, password: e.target.value })}
                   placeholder="Create password"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">Store Address *</label>
+              <label className="block text-xs font-bold text-[#191919] mb-1">Store Address *</label>
               <input
                 type="text"
                 value={regData.shopAddress}
                 onChange={(e) => setRegData({ ...regData, shopAddress: e.target.value })}
                 placeholder="Shop No, Street, Locality"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                 required
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">City</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">City</label>
                 <input
                   type="text"
                   value={regData.city}
                   onChange={(e) => setRegData({ ...regData, city: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Pincode</label>
+                <label className="block text-xs font-bold text-[#191919] mb-1">Pincode</label>
                 <input
                   type="text"
                   maxLength={6}
                   value={regData.pincode}
                   onChange={(e) => setRegData({ ...regData, pincode: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-hidden focus:border-purple-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F8F8] border border-[#E5E7EB] text-[#191919] text-xs outline-hidden focus:border-[#DC2626]/30"
                 />
               </div>
             </div>
 
-            <div className="bg-slate-800/60 p-3 rounded-xl border border-slate-700/50 text-[11px] text-slate-400 flex items-center gap-2">
+            <div className="bg-[#F8F8F8]/60 p-3 rounded-xl border border-[#E5E7EB] text-[11px] text-[#6B7280] flex items-center gap-2">
               <Clock className="w-4 h-4 text-amber-400 shrink-0" />
               <span>After submission, your store will be verified by the admin before going live.</span>
             </div>
@@ -364,7 +364,7 @@ export default function ShopOwnerLoginPage() {
             <button
               type="submit"
               disabled={regLoading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#191919] hover:from-[#DC2626] hover:to-[#191919] text-[#191919] font-bold text-sm shadow-lg shadow-[#DC2626]/25 transition-all cursor-pointer disabled:opacity-50"
             >
               {regLoading ? "Submitting Application..." : "Submit Store for Admin Approval"}
             </button>
@@ -375,7 +375,7 @@ export default function ShopOwnerLoginPage() {
         <div className="pt-2 text-center">
           <Link
             href="/"
-            className="text-xs text-slate-400 hover:text-slate-200 transition-colors inline-flex items-center gap-1"
+            className="text-xs text-[#6B7280] hover:text-slate-200 transition-colors inline-flex items-center gap-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Customer Store
           </Link>

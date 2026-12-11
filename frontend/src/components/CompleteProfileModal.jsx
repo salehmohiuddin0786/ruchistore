@@ -95,10 +95,10 @@ export default function CompleteProfileModal() {
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden z-10 border border-slate-100"
+          className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl z-10 border border-slate-100"
         >
           {/* Header */}
-          <div className="p-6 bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white relative">
+          <div className="p-6 bg-gradient-to-br from-[#DA2627] to-[#191919] text-white relative">
             <button
               onClick={handleSkip}
               className="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"

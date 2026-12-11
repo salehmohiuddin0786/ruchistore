@@ -144,7 +144,7 @@ export default function OrderTrackingPage({ params }) {
 
         <Link
           href={`/orders/${order.id}`}
-          className="text-xs font-bold text-indigo-600 hover:underline"
+          className="text-xs font-bold text-[#DA2627] hover:underline"
         >
           View Bill
         </Link>

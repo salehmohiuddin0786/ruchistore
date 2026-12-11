@@ -5,13 +5,13 @@ import { ShoppingBag, Zap, Heart, ShieldCheck, ArrowLeft, Users, Store } from "l
 export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#DA2627] transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Store
       </Link>
 
       <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs space-y-8">
         <div className="flex items-center gap-4 pb-4 border-b border-slate-100">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#DA2627] via-[#B91C1C] to-emerald-500 flex items-center justify-center text-white shadow-md">
             <ShoppingBag className="w-7 h-7" />
           </div>
           <div>
@@ -37,7 +37,7 @@ export default function AboutPage() {
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-              <Store className="w-6 h-6 text-indigo-500" />
+              <Store className="w-6 h-6 text-[#DA2627]" />
               <h4 className="text-sm font-bold text-slate-900">Empowering Local Stores</h4>
               <p className="text-xs text-slate-500">Over 50+ verified partner supermarkets and growing.</p>
             </div>

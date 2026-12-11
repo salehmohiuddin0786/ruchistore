@@ -5,13 +5,13 @@ import { FileText, ArrowLeft } from "lucide-react";
 export default function TermsAndConditionsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#DA2627] transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Store
       </Link>
 
       <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs space-y-6">
         <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center">
             <FileText className="w-6 h-6" />
           </div>
           <div>

@@ -11,7 +11,7 @@ module.exports = (sequelize) => {
       },
       shop_id: {
         type: DataTypes.INTEGER,
-        allowNull: false,
+        allowNull: true,
       },
       category_id: {
         type: DataTypes.INTEGER,
@@ -83,6 +83,30 @@ module.exports = (sequelize) => {
       is_bestseller: {
         type: DataTypes.BOOLEAN,
         defaultValue: false,
+      },
+      is_b2b_enabled: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: false,
+      },
+      is_b2c_enabled: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: true,
+      },
+      hsn_code: {
+        type: DataTypes.STRING(20),
+        allowNull: true,
+      },
+      gst_rate: {
+        type: DataTypes.DECIMAL(5, 2),
+        defaultValue: 5.0,
+      },
+      moq: {
+        type: DataTypes.INTEGER,
+        defaultValue: 1,
+      },
+      cost_price: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: true,
       },
       rating: {
         type: DataTypes.DECIMAL(3, 2),

@@ -62,7 +62,7 @@ export default function NotificationsPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center">
             <Bell className="w-5 h-5" />
           </div>
           <div>
@@ -74,7 +74,7 @@ export default function NotificationsPage() {
         {notifications.length > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+            className="text-xs font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1"
           >
             <Check className="w-3.5 h-3.5" /> Mark all as read
           </button>
@@ -103,10 +103,10 @@ export default function NotificationsPage() {
               className={`p-4 rounded-2xl border transition-all flex items-start gap-3.5 ${
                 n.isRead
                   ? "bg-white border-slate-200 text-slate-700"
-                  : "bg-indigo-50/40 border-indigo-200 text-indigo-950 font-medium"
+                  : "bg-[#DA2627]/10 border-[#DA2627]/30 text-[#191919] font-medium"
               }`}
             >
-              <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-xl bg-[#DA2627]/15 text-[#DA2627] flex items-center justify-center shrink-0 mt-0.5">
                 <Package className="w-4 h-4" />
               </div>
               <div className="flex-1 text-xs">

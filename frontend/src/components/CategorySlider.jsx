@@ -2,6 +2,7 @@
 
 import React, { useRef, memo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Apple,
   Carrot,
@@ -52,7 +53,7 @@ const categoryColorMap = {
   beverages: "from-cyan-500/10 to-blue-500/10 text-cyan-700 border-cyan-200/60",
   biscuits: "from-amber-500/10 to-yellow-500/10 text-amber-700 border-amber-200/60",
   chocolates: "from-pink-500/10 to-rose-500/10 text-pink-600 border-pink-200/60",
-  "personal-care": "from-purple-500/10 to-indigo-500/10 text-purple-600 border-purple-200/60",
+  "personal-care": "from-[#DA2627]/10 to-[#191919]/10 text-[#DA2627] border-[#DA2627]/30",
   household: "from-slate-500/10 to-slate-600/10 text-slate-700 border-slate-200/60",
   cleaning: "from-sky-500/10 to-blue-500/10 text-sky-600 border-sky-200/60",
   "baby-care": "from-rose-500/10 to-pink-500/10 text-rose-500 border-rose-200/60",
@@ -106,7 +107,7 @@ export default function CategorySlider({ categories = [] }) {
           const Icon = categoryIconMap[cat.slug] || Package;
           const colorClass =
             categoryColorMap[cat.slug] ||
-            "from-indigo-500/10 to-purple-500/10 text-indigo-600 border-indigo-200/60";
+            "from-[#DA2627]/10 to-[#191919]/10 text-[#DA2627] border-[#DA2627]/30";
 
           return (
             <div
@@ -121,17 +122,15 @@ export default function CategorySlider({ categories = [] }) {
                   className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-b ${colorClass} border flex items-center justify-center p-3 transition-all duration-300 group-hover/card:scale-105 group-hover/card:shadow-md relative overflow-hidden`}
                 >
                   {cat.image ? (
-                    <img
+                    <Image
                       src={cat.image}
                       alt={cat.name}
                       width={64}
                       height={64}
-                      loading="lazy"
-                      decoding="async"
                       className="w-full h-full object-contain drop-shadow-sm group-hover/card:scale-110 transition-transform duration-300"
                       onError={(e) => {
-                        e.target.style.display = "none";
-                        if (e.target.nextSibling) e.target.nextSibling.style.display = "block";
+                        e.currentTarget.style.display = "none";
+                        if (e.currentTarget.nextSibling) e.currentTarget.nextSibling.style.display = "block";
                       }}
                     />
                   ) : null}
@@ -141,7 +140,7 @@ export default function CategorySlider({ categories = [] }) {
                     }`}
                   />
                 </div>
-                <span className="text-xs font-semibold text-slate-800 line-clamp-2 leading-tight group-hover/card:text-indigo-600 transition-colors">
+                <span className="text-xs font-semibold text-slate-800 line-clamp-2 leading-tight group-hover/card:text-[#DA2627] transition-colors">
                   {cat.name}
                 </span>
               </Link>

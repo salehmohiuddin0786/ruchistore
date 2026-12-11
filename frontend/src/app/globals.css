@@ -2,16 +2,19 @@
 
 @layer base {
   :root {
-    --primary: #6366f1;
-    --primary-hover: #4f46e5;
-    --accent: #10b981;
-    --accent-hover: #059669;
-    --background: #f8fafc;
-    --foreground: #0f172a;
-    --card: #ffffff;
-    --card-foreground: #0f172a;
-    --border: #e2e8f0;
-    --muted: #64748b;
+    --primary: #DA2627;
+    --primary-hover: #B91C1C;
+    --charcoal: #191919;
+    --surface: #FFFFFF;
+    --background: #F8F8F8;
+    --foreground: #191919;
+    --card: #FFFFFF;
+    --card-foreground: #191919;
+    --border: #E5E7EB;
+    --muted: #6B7280;
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --info: #2563EB;
   }
 
   html {
@@ -29,14 +32,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid #dc2626;
+    outline: 2px solid #DA2627;
     outline-offset: 2px;
   }
 
   input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
   textarea,
   select {
-    color: #0f172a;
+    color: #191919;
   }
 }
 
@@ -75,10 +78,49 @@
 }
 
 .dark-glass {
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(25, 25, 25, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ruchi-glass-card {
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+  border: 1px solid rgba(229, 231, 235, 0.85);
+  box-shadow: 0 8px 30px -12px rgba(25, 25, 25, 0.08);
+}
+
+.ruchi-glass-header {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.75);
+}
+
+/* Crisp, high-contrast inputs across all Ruchi Store Portals */
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]),
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) textarea,
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) select {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(25, 25, 25, 0.35);
+  box-shadow: 0 1px 2px rgba(25, 25, 25, 0.05);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):hover,
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) textarea:hover,
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) select:hover {
+  border-color: rgba(25, 25, 25, 0.6);
+}
+
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):focus,
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) textarea:focus,
+:is(.warehouse-portal, .finance-portal, .shop-owner-portal, .admin-portal, .delivery-portal) select:focus {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  outline: none;
 }
 
 /* Hide scrollbars cleanly */

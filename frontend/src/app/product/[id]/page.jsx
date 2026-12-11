@@ -255,8 +255,17 @@ export default function ProductDetailPage({ params }) {
           </button>
 
           <img
-            src={product.image || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=60"}
+            src={
+              product.image
+                ? (product.image.startsWith("http") || product.image.startsWith("/") ? product.image : `/uploads/products/${product.image}`)
+                : product.category?.image || "/placeholder-product.svg"
+            }
             alt={product.name}
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith("/placeholder-product.svg")) {
+                e.currentTarget.src = "/placeholder-product.svg";
+              }
+            }}
             className="max-h-80 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-300"
           />
         </div>
@@ -268,7 +277,7 @@ export default function ProductDetailPage({ params }) {
             {product.shop && (
               <Link
                 href={`/shop/${product.shop.id}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#DA2627]/10 hover:bg-[#DA2627]/15 text-[#DA2627] text-xs font-bold transition-colors"
               >
                 <Store className="w-3.5 h-3.5" />
                 Sold by {product.shop.name}
@@ -328,7 +337,7 @@ export default function ProductDetailPage({ params }) {
                 <span className="text-xs font-semibold text-slate-700">100% Quality Assured</span>
               </div>
               <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
-                <RotateCcw className="w-4 h-4 text-indigo-600 shrink-0" />
+                <RotateCcw className="w-4 h-4 text-[#DA2627] shrink-0" />
                 <span className="text-xs font-semibold text-slate-700">Instant Refund Policy</span>
               </div>
             </div>

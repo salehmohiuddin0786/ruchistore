@@ -139,7 +139,7 @@ export default function OrderDetailPage({ params }) {
           {/* Shop Card */}
           <div className="p-4 rounded-3xl bg-white border border-slate-200 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
                 <Store className="w-5 h-5" />
               </div>
               <div>
@@ -224,10 +224,10 @@ export default function OrderDetailPage({ params }) {
             {order.deliveryAddress || order.address ? (
               <div className="text-xs text-slate-700 space-y-1.5">
                 {(order.recipientName || order.recipient_name) && (
-                  <div className="p-2.5 rounded-xl bg-purple-50 border border-purple-100 text-purple-900 font-bold text-xs space-y-0.5 mb-2">
+                  <div className="p-2.5 rounded-xl bg-[#DA2627]/10 border border-[#DA2627]/30 text-[#DA2627] font-bold text-xs space-y-0.5 mb-2">
                     <p className="flex items-center gap-1">🎁 Recipient (Taking Parcel):</p>
-                    <p className="text-purple-950 font-black">{order.recipientName || order.recipient_name}</p>
-                    <p className="text-purple-700 font-mono text-[11px]">📞 +91 {order.recipientPhone || order.recipient_phone}</p>
+                    <p className="text-[#191919] font-black">{order.recipientName || order.recipient_name}</p>
+                    <p className="text-[#DA2627] font-mono text-[11px]">📞 +91 {order.recipientPhone || order.recipient_phone}</p>
                   </div>
                 )}
                 <span className="font-bold text-slate-900 block">{(order.deliveryAddress || order.address).type || "Home"}</span>
@@ -254,7 +254,7 @@ export default function OrderDetailPage({ params }) {
           {/* Payment & Invoice */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Receipt className="w-3.5 h-3.5 text-indigo-600" /> Payment & Charges
+              <Receipt className="w-3.5 h-3.5 text-[#DA2627]" /> Payment & Charges
             </h3>
 
             <div className="space-y-2 text-xs text-slate-600">

@@ -5,7 +5,7 @@ import { RotateCcw, ArrowLeft } from "lucide-react";
 export default function RefundPolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#DA2627] transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Store
       </Link>
 
@@ -47,7 +47,7 @@ export default function RefundPolicyPage() {
 
           <h3 className="text-sm font-bold text-slate-900 pt-2">4. Contacting Support</h3>
           <p>
-            To initiate a refund, visit our <Link href="/support" className="text-indigo-600 underline font-semibold">Support Center</Link> or email support@ruchistore.com with your Order Number and a picture of the item.
+            To initiate a refund, visit our <Link href="/support" className="text-[#DA2627] underline font-semibold">Support Center</Link> or email support@ruchistore.com with your Order Number and a picture of the item.
           </p>
         </div>
       </div>

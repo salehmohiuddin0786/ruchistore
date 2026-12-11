@@ -94,7 +94,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 space-y-10 pb-16">
+    <div className="min-h-screen bg-[#F8F8F8] space-y-10 pb-16">
       {/* Hero Banner Carousel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <HeroBanner />
@@ -103,7 +103,7 @@ export default function HomePage() {
       {/* Zepto Speed Guarantee Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4"
+          className="bg-gradient-to-r from-emerald-600 via-teal-600 to-[#191919] rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4 text-center md:text-left">
             <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-inner">
@@ -137,7 +137,7 @@ export default function HomePage() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <ShoppingBag className="w-6 h-6 text-indigo-600" />
+              <ShoppingBag className="w-6 h-6 text-[#DA2627]" />
               Shop by Category
             </h3>
             <p className="text-xs text-slate-500 font-medium">
@@ -146,7 +146,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/categories"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group"
           >
             See All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -170,7 +170,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/offers"
-              className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1"
             >
               All Offers <ArrowRight className="w-4 h-4" />
             </Link>
@@ -180,11 +180,11 @@ export default function HomePage() {
             {coupons.slice(0, 3).map((coupon) => (
               <div
                 key={coupon.id}
-                className="p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/50 border border-indigo-100/80 shadow-xs hover:-translate-y-0.5 transition-transform flex items-center justify-between gap-3 sm:gap-4"
+                className="p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#F8F8F8] via-white to-[#FFFFFF] border border-[#DA2627]/30 shadow-xs hover:-translate-y-0.5 transition-transform flex items-center justify-between gap-3 sm:gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-black text-indigo-700 bg-indigo-100/80 px-2.5 py-1 rounded-xl text-xs tracking-wider border border-indigo-200">
+                    <span className="font-mono font-black text-[#DA2627] bg-[#DA2627]/15 px-2.5 py-1 rounded-xl text-xs tracking-wider border border-[#DA2627]/30">
                       {coupon.code}
                     </span>
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
@@ -199,7 +199,7 @@ export default function HomePage() {
                 </div>
                 <button
                   onClick={() => applyCoupon(coupon.code)}
-                  className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-colors shrink-0"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
                 >
                   Apply
                 </button>
@@ -227,7 +227,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?discount=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group shrink-0"
           >
             View Deals <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -260,7 +260,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?popular=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group shrink-0"
           >
             Explore <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -279,7 +279,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
               <Store className="w-6 h-6" />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/shops"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group shrink-0"
           >
             All Stores <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -326,7 +326,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/search?bestseller=true"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group shrink-0"
           >
             View More <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
@@ -345,7 +345,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
@@ -359,7 +359,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/search"
-            className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 group shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#DA2627] hover:text-[#DA2627] flex items-center gap-1 group shrink-0"
           >
             See All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>

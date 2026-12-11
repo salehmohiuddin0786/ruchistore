@@ -95,8 +95,8 @@ export default function DeliveryEarningsPage() {
 
         <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-1">
           <span className="text-xs font-bold uppercase text-slate-400">Total Deliveries</span>
-          <p className="text-2xl font-black text-indigo-600">{data.records?.length || 0}</p>
-          <span className="text-[11px] text-indigo-600 font-semibold">Ledger entries logged</span>
+          <p className="text-2xl font-black text-[#DA2627]">{data.records?.length || 0}</p>
+          <span className="text-[11px] text-[#DA2627] font-semibold">Ledger entries logged</span>
         </div>
       </div>
 

@@ -161,7 +161,7 @@ export default function DeliveryOrderDetailPage({ params }) {
       <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#DA2627]/10 text-[#DA2627] flex items-center justify-center shrink-0">
               <Store className="w-5 h-5" />
             </div>
             <div>
@@ -213,7 +213,7 @@ export default function DeliveryOrderDetailPage({ params }) {
                       <Square className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
                     <span className={`text-xs ${isChecked ? "line-through opacity-70" : "font-medium"}`}>
-                      <strong className="font-bold text-indigo-600">{item.quantity}x</strong>{" "}
+                      <strong className="font-bold text-[#DA2627]">{item.quantity}x</strong>{" "}
                       {item.name || item.product?.name || "Grocery Item"}{" "}
                       <span className="text-[11px] text-slate-400">({item.unit || "pack"})</span>
                     </span>
@@ -241,7 +241,7 @@ export default function DeliveryOrderDetailPage({ params }) {
                   Step 2: Customer Delivery
                 </span>
                 {isSomeoneElse && (
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#DA2627]/15 text-[#DA2627]">
                     🎁 Ordered for Someone Else
                   </span>
                 )}
@@ -318,7 +318,7 @@ export default function DeliveryOrderDetailPage({ params }) {
           <button
             onClick={() => handleUpdateStatus("PICKED_UP")}
             disabled={updating}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+            className="w-full py-4 rounded-2xl bg-[#DA2627] hover:bg-[#B91C1C] text-white font-black text-sm shadow-md shadow-[#DA2627]/25 transition-all cursor-pointer"
           >
             {updating ? "Updating..." : "1. Confirm Pickup from Store"}
           </button>

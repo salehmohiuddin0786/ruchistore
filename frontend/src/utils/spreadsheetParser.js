@@ -1,5 +1,3 @@
-import * as XLSX from "xlsx";
-
 /**
  * Robust Spreadsheet (Excel .xlsx/.xls and CSV) Parser for Ruchi Store
  * Handles:
@@ -33,6 +31,7 @@ export const parseCleanNumber = (val) => {
  * Parse any uploaded file (.xlsx, .xls, .csv) into raw 2D array of rows
  */
 export const readSpreadsheetRows = async (file) => {
+  const XLSX = await import("xlsx");
   const arrayBuffer = await file.arrayBuffer();
   const workbook = XLSX.read(arrayBuffer, { type: "array" });
   const sheetName = workbook.SheetNames[0];
@@ -243,7 +242,8 @@ export const parseInventoryStockFile = async (file) => {
 /**
  * Export rows to .xlsx Excel Workbook
  */
-export const exportToExcel = (filename, sheetName, dataRows) => {
+export const exportToExcel = async (filename, sheetName, dataRows) => {
+  const XLSX = await import("xlsx");
   const ws = XLSX.utils.aoa_to_sheet(dataRows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, sheetName || "Sheet1");

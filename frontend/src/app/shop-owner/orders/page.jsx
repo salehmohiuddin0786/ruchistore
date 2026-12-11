@@ -14,14 +14,18 @@ import {
   Phone,
   AlertCircle,
   Sparkles,
+  Search,
+  RefreshCw,
 } from "lucide-react";
 import apiClient from "../../../api/apiClient";
 import { useToast } from "../../../context/ToastContext";
+import { PageHeader, StatusBadge, EmptyState, Button } from "../../../components/portal/PortalUI";
 
 export default function ShopOwnerOrdersPage() {
   const { showToast } = useToast();
   const [orders, setOrders] = useState([]);
   const [tab, setTab] = useState("all");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
 
@@ -120,50 +124,74 @@ export default function ShopOwnerOrdersPage() {
   };
 
   const filtered = orders.filter((o) => {
-    if (tab === "new") return ["PLACED", "CONFIRMED"].includes(o.orderStatus);
-    if (tab === "packing") return o.orderStatus === "PACKING";
-    if (tab === "ready") return ["READY_FOR_PICKUP", "ASSIGNED", "PICKED_UP"].includes(o.orderStatus);
-    if (tab === "delivered") return o.orderStatus === "DELIVERED";
+    const status = String(o.orderStatus || o.order_status || "").toUpperCase();
+    if (tab === "new" && !["PLACED", "CONFIRMED"].includes(status)) return false;
+    if (tab === "packing" && status !== "PACKING") return false;
+    if (tab === "ready" && !["READY_FOR_PICKUP", "ASSIGNED", "PICKED_UP", "OUT_FOR_DELIVERY"].includes(status)) return false;
+    if (tab === "delivered" && status !== "DELIVERED") return false;
+    if (tab === "cancelled" && !["CANCELLED", "REJECTED"].includes(status)) return false;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      const hay = `${o.orderNumber || o.id} ${o.user?.name || ""} ${o.recipientName || ""} ${o.user?.phone || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Store Orders</h1>
-          <p className="text-xs text-slate-500">Pack items quickly and assign delivery partners for 10-15 minute delivery</p>
-        </div>
+      <PageHeader
+        badge="Retail Fulfillment"
+        title="Store Orders"
+        subtitle="Accept, pack, and assign delivery partners for 10-15 minute hyperlocal delivery"
+        actions={
+          <Button variant="secondary" onClick={loadOrders} loading={loading}>
+            <RefreshCw className="w-4 h-4" /> Refresh
+          </Button>
+        }
+      />
 
-        <div className="flex items-center gap-2 bg-white p-1 rounded-2xl border border-slate-200 shadow-xs">
-          {["all", "new", "packing", "ready", "delivered"].map((t) => (
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-[#E5E7EB] shadow-xs overflow-x-auto no-scrollbar max-w-full">
+          {["all", "new", "packing", "ready", "delivered", "cancelled"].map((t) => (
             <button
               key={t}
+              type="button"
               onClick={() => setTab(t)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer whitespace-nowrap ${
                 tab === t
-                  ? "bg-purple-600 text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#DC2626] text-white shadow-xs"
+                  : "text-[#6B7280] hover:text-[#191919]"
               }`}
             >
               {t}
             </button>
           ))}
         </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search order # or customer..."
+            className="w-full pl-9 pr-3 py-2 rounded-xl text-xs"
+          />
+        </div>
       </div>
 
       {loading ? (
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-44 rounded-3xl bg-slate-200/60 animate-pulse" />
+            <div key={i} className="h-44 rounded-3xl bg-white border border-[#E5E7EB] animate-pulse" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
-          <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-base font-bold text-slate-800">No {tab} orders found</h3>
-          <p className="text-xs text-slate-400">Orders placed by customers will appear in this queue.</p>
-        </div>
+        <EmptyState
+          icon={ShoppingBag}
+          title={`No ${tab === "all" ? "" : tab + " "}orders found`}
+          description="Orders placed by customers matching your filter will appear here."
+        />
       ) : (
         <div className="space-y-4">
           {filtered.map((order) => {
@@ -178,7 +206,7 @@ export default function ShopOwnerOrdersPage() {
                 {/* Order Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-2xl bg-[#DC2626]/10 text-[#DC2626] flex items-center justify-center font-bold">
                       #{order.id}
                     </div>
                     <div>
@@ -186,7 +214,7 @@ export default function ShopOwnerOrdersPage() {
                         Order #{order.orderNumber || order.id}
                       </h3>
                       {order.recipientName || order.recipient_name ? (
-                        <p className="text-[11px] text-purple-700 font-bold">
+                        <p className="text-[11px] text-[#DC2626] font-bold">
                           🎁 Deliver To: {order.recipientName || order.recipient_name} (📞 +91 {order.recipientPhone || order.recipient_phone}){" "}
                           <span className="text-slate-400 font-normal">
                             • Buyer: {order.user?.name || order.customer?.name || "Customer"} • {new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -201,10 +229,8 @@ export default function ShopOwnerOrdersPage() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs px-3 py-1 rounded-full font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200">
-                      {String(order.orderStatus || order.order_status || "PLACED").replace(/_/g, " ")}
-                    </span>
-                    <span className="text-base font-black text-slate-900">
+                    <StatusBadge status={order.orderStatus || order.order_status || "PLACED"} />
+                    <span className="text-base font-black text-[#191919]">
                       ₹{order.totalAmount || order.total_amount || 0}
                     </span>
                   </div>
@@ -212,21 +238,21 @@ export default function ShopOwnerOrdersPage() {
 
                 {/* Delivery Partner Assignment Banner */}
                 {hasPartner ? (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#DC2626] text-white flex items-center justify-center font-bold shrink-0">
                         <Bike className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-bold text-indigo-950">
+                          <p className="font-bold text-[#191919]">
                             Rider: {order.deliveryPartner?.user?.name || "Assigned Partner"}
                           </p>
-                          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">
+                          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#DC2626]/15 text-[#DC2626]">
                             {order.deliveryPartner?.vehicle_type || order.deliveryPartner?.vehicleType || "BIKE"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-indigo-600 mt-0.5 flex items-center gap-2">
+                        <p className="text-[11px] text-[#DC2626] mt-0.5 flex items-center gap-2">
                           <span>📞 {order.deliveryPartner?.user?.phone || "N/A"}</span>
                           {order.deliveryPartner?.user?.email && <span>• {order.deliveryPartner?.user?.email}</span>}
                         </p>
@@ -235,7 +261,7 @@ export default function ShopOwnerOrdersPage() {
                     {canAssign && (
                       <button
                         onClick={() => openAssignModal(order)}
-                        className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs shadow-2xs transition-colors cursor-pointer self-start sm:self-center"
+                        className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#DC2626]/10 text-[#DC2626] border border-[#DC2626]/30 font-bold text-xs shadow-2xs transition-colors cursor-pointer self-start sm:self-center"
                       >
                         Change Rider
                       </button>
@@ -292,7 +318,7 @@ export default function ShopOwnerOrdersPage() {
                       <button
                         onClick={() => handleUpdateStatus(order.id, "CONFIRMED")}
                         disabled={updatingId === order.id}
-                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                       >
                         Accept Order
                       </button>
@@ -321,7 +347,7 @@ export default function ShopOwnerOrdersPage() {
                     {canAssign && (
                       <button
                         onClick={() => openAssignModal(order)}
-                        className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200 transition-colors cursor-pointer flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-[#DC2626]/10 hover:bg-[#DC2626]/15 text-[#DC2626] font-bold text-xs border border-[#DC2626]/30 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
                         <Bike className="w-4 h-4" />
                         {hasPartner ? "Reassign Rider" : "Assign Rider"}
@@ -363,7 +389,7 @@ export default function ShopOwnerOrdersPage() {
 
             {loadingPartners ? (
               <div className="py-8 text-center space-y-2">
-                <div className="animate-spin w-6 h-6 border-3 border-purple-600 border-t-transparent rounded-full mx-auto" />
+                <div className="animate-spin w-6 h-6 border-3 border-[#DC2626]/30 border-t-transparent rounded-full mx-auto" />
                 <p className="text-xs text-slate-500">Finding available delivery partners...</p>
               </div>
             ) : partners.length === 0 ? (
@@ -390,13 +416,13 @@ export default function ShopOwnerOrdersPage() {
                         onClick={() => setSelectedPartnerId(partner.id)}
                         className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                           isSelected
-                            ? "border-purple-600 bg-purple-50/60 shadow-xs ring-2 ring-purple-600/20"
+                            ? "border-[#DC2626]/30 bg-[#DC2626]/10 shadow-xs ring-2 ring-[#DC2626]/20"
                             : "border-slate-200 hover:border-slate-300 bg-white"
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold relative shrink-0">
-                            <Bike className="w-5 h-5 text-purple-600" />
+                            <Bike className="w-5 h-5 text-[#DC2626]" />
                             {partner.isOnline && (
                               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white absolute top-0 right-0" />
                             )}
@@ -408,7 +434,7 @@ export default function ShopOwnerOrdersPage() {
                                 {partner.vehicleType}
                               </span>
                               {isCurrent && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#DC2626]/15 text-[#DC2626]">
                                   Currently Assigned
                                 </span>
                               )}
@@ -432,7 +458,7 @@ export default function ShopOwnerOrdersPage() {
                           <div
                             className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                               isSelected
-                                ? "border-purple-600 bg-purple-600"
+                                ? "border-[#DC2626]/30 bg-[#DC2626]"
                                 : "border-slate-300 bg-white"
                             }`}
                           >
@@ -458,7 +484,7 @@ export default function ShopOwnerOrdersPage() {
                 type="button"
                 disabled={!selectedPartnerId || assigning}
                 onClick={handleConfirmAssign}
-                className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-600/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs shadow-md shadow-[#DC2626]/25 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all cursor-pointer flex items-center gap-1.5"
               >
                 {assigning ? (
                   <span>Assigning Rider...</span>

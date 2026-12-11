@@ -16,6 +16,15 @@ for (const envKey of requiredEnv) {
   }
 }
 
+if (process.env.NODE_ENV === "production" && process.env.ENABLE_ONLINE_PAYMENTS === "true") {
+  if (!process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_SECRET.includes("placeholder")) {
+    console.warn("⚠️  Warning: RAZORPAY_KEY_SECRET is missing or placeholder; online payment verification will fail closed.");
+  }
+  if (!process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_WEBHOOK_SECRET.includes("placeholder")) {
+    console.warn("⚠️  Warning: RAZORPAY_WEBHOOK_SECRET is missing or placeholder; /api/payments/webhook will reject webhooks.");
+  }
+}
+
 const PORT = process.env.PORT || 7002;
 const server = http.createServer(app);
 

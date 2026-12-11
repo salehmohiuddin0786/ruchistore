@@ -62,6 +62,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // One-click authenticated Demo Login
+  const demoLogin = async (targetRole) => {
+    try {
+      const res = await apiClient.post("/auth/demo-login", { role: targetRole });
+      const { user: userData, token, redirectPath } = res.data.data;
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(userData));
+      setUser(userData);
+      getSocket();
+
+      return { success: true, user: userData, redirectPath };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || "Demo login failed.",
+      };
+    }
+  };
+
   // Request Phone OTP
   const requestOtp = async (phone) => {
     try {
@@ -245,6 +265,8 @@ export const AuthProvider = ({ children }) => {
   const isAdmin = role === "ADMIN";
   const isShopOwner = role === "SHOP_OWNER";
   const isDeliveryPartner = role === "DELIVERY_PARTNER";
+  const isWarehouseStaff = role === "WAREHOUSE_STAFF";
+  const isFinanceAdmin = role === "FINANCE_ADMIN";
   const isCustomer = role === "CUSTOMER";
 
   return (
@@ -256,9 +278,12 @@ export const AuthProvider = ({ children }) => {
         isAdmin,
         isShopOwner,
         isDeliveryPartner,
+        isWarehouseStaff,
+        isFinanceAdmin,
         isCustomer,
         isAuthenticated: !!user,
         login,
+        demoLogin,
         requestOtp,
         loginWithOtp,
         loginWithGoogle,

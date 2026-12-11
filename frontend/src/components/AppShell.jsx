@@ -30,22 +30,25 @@ export default function AppShell({ children }) {
     return () => clearTimeout(timer);
   }, []);
 
-  // Check if current route belongs to a portal
+  // Check if current route belongs to a portal or standalone auth page
   const isPortalRoute =
     pathname?.startsWith("/admin") ||
     pathname?.startsWith("/shop-owner") ||
-    pathname?.startsWith("/delivery");
+    pathname?.startsWith("/delivery") ||
+    pathname?.startsWith("/warehouse") ||
+    pathname?.startsWith("/finance") ||
+    pathname === "/login";
 
   if (isPortalRoute) {
     return (
-      <div className="min-h-screen flex flex-col bg-slate-900 text-slate-100">
+      <div className="min-h-screen flex flex-col bg-[#F8F8F8] text-[#191919]">
         <main className="flex-1 w-full">{children}</main>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F8F8F8] text-[#191919]">
       {/* Top Customer Navbar */}
       <Navbar
         onOpenAuth={() => setAuthOpen(true)}

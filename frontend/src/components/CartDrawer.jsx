@@ -135,7 +135,7 @@ export default function CartDrawer() {
                     </p>
                     <button
                       onClick={() => setIsCartOpen(false)}
-                      className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 shadow-md transition-colors"
+                      className="px-6 py-2.5 rounded-xl bg-[#DA2627] text-white font-semibold text-sm hover:bg-[#B91C1C] shadow-md transition-colors"
                     >
                       Start Shopping
                     </button>
@@ -235,7 +235,7 @@ export default function CartDrawer() {
                             placeholder="Enter Promo Code (e.g. SAVE50)"
                             value={couponInput}
                             onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                            className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-indigo-500 uppercase tracking-wider font-semibold"
+                            className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#DA2627]/30 uppercase tracking-wider font-semibold"
                           />
                           <button
                             type="submit"

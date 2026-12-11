@@ -83,7 +83,7 @@ export default function ProfilePage() {
       {/* Header Profile Card */}
       <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-indigo-600 to-emerald-500 text-white font-black text-2xl flex items-center justify-center shadow-md">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-[#DA2627] to-emerald-500 text-white font-black text-2xl flex items-center justify-center shadow-md">
             {user?.name?.[0]?.toUpperCase() || "U"}
           </div>
           <div>
@@ -97,7 +97,7 @@ export default function ProfilePage() {
                 <Mail className="w-3.5 h-3.5" /> {user.email}
               </p>
             )}
-            <span className="inline-block mt-2 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+            <span className="inline-block mt-2 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DA2627]/10 text-[#DA2627]">
               Role: {user?.role}
             </span>
           </div>
@@ -177,7 +177,7 @@ export default function ProfilePage() {
                 className="p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between text-xs font-bold transition-all"
               >
                 <div className="flex items-center gap-2">
-                  <Store className="w-4 h-4 text-purple-400" />
+                  <Store className="w-4 h-4 text-[#DA2627]" />
                   <span>Shop Owner Portal</span>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -203,7 +203,7 @@ export default function ProfilePage() {
                 className="p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between text-xs font-bold transition-all"
               >
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-indigo-400" />
+                  <ShieldCheck className="w-4 h-4 text-[#DA2627]" />
                   <span>Admin Console</span>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-400" />

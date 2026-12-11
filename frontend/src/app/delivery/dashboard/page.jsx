@@ -123,7 +123,7 @@ export default function DeliveryDashboardPage() {
 
         <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-1">
           <span className="text-xs font-bold uppercase text-slate-400 flex items-center gap-1.5">
-            <Bike className="w-3.5 h-3.5 text-indigo-600" /> Deliveries Today
+            <Bike className="w-3.5 h-3.5 text-[#DA2627]" /> Deliveries Today
           </span>
           <p className="text-2xl font-black text-slate-900">{stats.todayDeliveries || 0}</p>
           <span className="text-[11px] text-slate-400">Completed trips today</span>
@@ -152,7 +152,7 @@ export default function DeliveryDashboardPage() {
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
             <Bike className="w-4 h-4 text-emerald-600" /> Active Deliveries In Progress
           </h2>
-          <Link href="/delivery/orders" className="text-xs font-bold text-indigo-600 hover:underline">
+          <Link href="/delivery/orders" className="text-xs font-bold text-[#DA2627] hover:underline">
             View All ({activeOrders.length})
           </Link>
         </div>
@@ -190,7 +190,7 @@ export default function DeliveryDashboardPage() {
 
                     <div className="text-xs text-slate-700 space-y-0.5 font-medium">
                       <p className="flex items-center gap-1.5">
-                        <Store className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                        <Store className="w-3.5 h-3.5 text-[#DA2627] shrink-0" />
                         Store: <strong className="text-slate-900 font-bold">{order.shop?.name || "Partner Supermarket"}</strong>
                       </p>
                       <p className="flex items-center gap-1.5 text-slate-600">
@@ -207,7 +207,7 @@ export default function DeliveryDashboardPage() {
                             key={item.id || idx}
                             className="bg-white border border-slate-200 px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-800 shadow-2xs"
                           >
-                            <strong className="text-indigo-600 font-black">{item.quantity}x</strong> {item.name || item.product?.name || item.productName || "Item"}
+                            <strong className="text-[#DA2627] font-black">{item.quantity}x</strong> {item.name || item.product?.name || item.productName || "Item"}
                           </span>
                         ))}
                         {order.items.length > 3 && (
