@@ -10,6 +10,9 @@ const { errorHandler } = require("./middleware/error.middleware");
 
 const app = express();
 
+// Trust reverse proxy (Cloudflare / Nginx) so X-Forwarded-For works with express-rate-limit
+app.set("trust proxy", 1);
+
 /*
 |--------------------------------------------------------------------------
 | Security & Global Middlewares
