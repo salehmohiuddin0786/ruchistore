@@ -58,6 +58,7 @@ export default function UnifiedLoginPage() {
   const [demoEnabled, setDemoEnabled] = useState(false);
   const [demoRoles, setDemoRoles] = useState([]);
   const [loadingDemoRoles, setLoadingDemoRoles] = useState(true);
+  const [demoApiError, setDemoApiError] = useState("");
   const [demoLoadingRole, setDemoLoadingRole] = useState(null);
 
   useEffect(() => {
@@ -68,13 +69,18 @@ export default function UnifiedLoginPage() {
 
     const fetchDemoRoles = async () => {
       try {
+        setDemoApiError("");
         const res = await apiClient.get("/auth/demo-roles");
         if (res.data?.success && res.data.data?.enabled) {
           setDemoEnabled(true);
           setDemoRoles(res.data.data.roles || []);
         }
-      } catch {
+      } catch (err) {
         setDemoEnabled(false);
+        setDemoApiError(
+          err.response?.data?.message ||
+            "Unable to reach the backend API server (502 / network error). Please ensure the API server is running."
+        );
       } finally {
         setLoadingDemoRoles(false);
       }
@@ -285,6 +291,10 @@ export default function UnifiedLoginPage() {
                   {Array.from({ length: 6 }).map((_, idx) => (
                     <div key={idx} className="h-24 rounded-2xl bg-slate-100 animate-pulse" />
                   ))}
+                </div>
+              ) : demoApiError ? (
+                <div className="p-6 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold text-center">
+                  {demoApiError}
                 </div>
               ) : !demoEnabled || demoRoles.length === 0 ? (
                 <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center">
