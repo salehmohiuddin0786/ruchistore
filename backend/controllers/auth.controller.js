@@ -654,7 +654,7 @@ const DEMO_ROLE_CONFIG = {
 };
 
 const isDemoModeEnabled = () =>
-  process.env.NODE_ENV !== "production" || process.env.ENABLE_DEMO_LOGIN === "true";
+  process.env.ENABLE_DEMO_LOGIN !== "false";
 
 // Discover supported demo roles
 const getDemoRoles = asyncHandler(async (req, res) => {
